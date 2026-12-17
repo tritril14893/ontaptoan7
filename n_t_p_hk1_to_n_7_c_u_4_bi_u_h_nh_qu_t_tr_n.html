@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập HK1 Toán 7 – Câu 4 (1,0 Điểm): Biểu Đồ Hình Quạt Tròn</title>
+  <!-- KaTeX CDN kèm onload gọi renderAllMath() để tự nâng cấp công thức khi có mạng -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU SẮC & THIẾT LẬP CHUNG (TỐI ƯU MÀN HÌNH RỘNG 16:9)
+       ========================================================================== */
+    :root {
+      --bg1: #eff6ff;
+      --bg2: #ecfdf5;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --border: #d5e2f4;
+      --text: #0f172a;
+      --muted: #475569;
+
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+
+      --teal: #0d9488;
+      --teal-bg: #ccfbf1;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+
+      --rad-lg: 20px;
+      --rad-md: 14px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1) 0%, #f8fafc 50%, var(--bg2) 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ==========================================================================
+       2. ĐỊNH DẠNG TOÁN HỌC 2 LỚP (KATEX + PARSER ĐỆ QUY NGOẠI TUYẾN)
+       ========================================================================== */
+    .math {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.25;
+    }
+    .katex { font-size: 1.15em; }
+
+    .m-wrap {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+    .m-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.9em;
+    }
+    .m-num { border-bottom: 1.8px solid currentColor; padding: 0 5px 2px; text-align: center; }
+    .m-den { padding: 2px 5px 0; text-align: center; }
+    .m-wrap sup { font-size: 0.72em; line-height: 0; vertical-align: super; margin-left: 1px; }
+
+    /* ==========================================================================
+       3. HEADER & THANH ĐIỀU HƯỚNG 3 HOẠT ĐỘNG
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff; font-size: 22px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-text span {
+      display: block; font-size: 0.76rem; font-weight: 800;
+      color: var(--teal); text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .brand-text h1 { font-size: 1.06rem; font-weight: 900; line-height: 1.2; }
+
+    .main-nav {
+      display: flex;
+      background: var(--soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { color: var(--primary-dark); background: var(--primary-light); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.26);
+    }
+
+    .header-tools { display: flex; gap: 8px; }
+    .tool-btn {
+      border: 2px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      padding: 8px 12px; border-radius: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tool-btn.muted { background: var(--err-bg); border-color: #fca5a5; color: var(--err); }
+
+    /* ==========================================================================
+       4. BỐ CỤC CHUNG, THẺ & NÚT BẤM TIÊU CHUẨN
+       ========================================================================== */
+    .main-wrapper { max-width: 1480px; margin: 0 auto; padding: 18px 20px 32px; }
+    .activity-sec { display: none; animation: fadeIn 0.28s ease; }
+    .activity-sec.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sec-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .sec-title { font-size: 1.48rem; font-weight: 900; }
+    .sec-sub { font-size: 1rem; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--surface); border-radius: var(--rad-lg);
+      border: 1.5px solid var(--border); box-shadow: var(--shadow); padding: 20px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-2col { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 16px;
+      font-family: inherit; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; transition: all 0.18s; user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.24); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-teal { background: linear-gradient(135deg, #14b8a6, var(--teal)); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-secondary { background: var(--soft); color: var(--text); border: 2px solid var(--border); }
+    .btn-secondary:hover { background: var(--primary-light); border-color: #93c5fd; color: var(--primary-dark); }
+    .btn-secondary.active-pill { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .pill-stat {
+      background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b;
+      color: #92400e; padding: 8px 18px; border-radius: 999px; font-weight: 900; font-size: 1.04rem;
+    }
+
+    .feedback-box {
+      display: none; border-radius: 14px; padding: 14px 16px;
+      font-size: 1.02rem; font-weight: 700; margin-top: 14px;
+    }
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.ok { background: var(--ok-bg); border: 2px solid #86efac; color: #166534; }
+    .feedback-box.err { background: var(--err-bg); border: 2px solid #fca5a5; color: #991b1b; }
+
+    /* ==========================================================================
+       5. KHUNG BIỂU ĐỒ SVG TƯƠNG TÁC (EXPLODE LÁT QUẠT)
+       ========================================================================== */
+    .pie-stage {
+      background: #fbfdff;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pie-stage svg { width: 100%; height: auto; display: block; user-select: none; }
+    .pie-slice {
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+    }
+    .pie-slice:hover { filter: brightness(1.06); }
+    .pie-legend-row {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+    .pie-legend-row:hover { opacity: 0.8; }
+
+    .pie-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       6. HOẠT ĐỘNG 1: TRẮC NGHIỆM KHỞI ĐỘNG (6 CÂU)
+       ========================================================================== */
+    .progress-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .progress-bar-bg { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.3s ease;
+    }
+
+    .q-title { font-size: 1.24rem; font-weight: 900; color: var(--text); margin-bottom: 16px; line-height: 1.48; }
+    .mcq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mcq-btn {
+      border: 2.5px solid var(--border); background: var(--soft); color: var(--text);
+      border-radius: 14px; padding: 14px 16px; text-align: left;
+      font-family: inherit; font-size: 1.06rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
+      transition: all 0.16s;
+    }
+    .mcq-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); transform: translateY(-1px); }
+    .mcq-btn .opt-let {
+      width: 32px; height: 32px; border-radius: 9px; background: #fff; border: 2px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+    }
+    .mcq-btn.opt-ok { border-color: var(--ok); background: var(--ok-bg); color: #166534; }
+    .mcq-btn.opt-ok .opt-let { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .mcq-btn.opt-err { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+    .mcq-btn.opt-err .opt-let { background: var(--err); border-color: var(--err); color: #fff; }
+
+    .quiz-summary { display: none; text-align: center; padding: 30px 16px; }
+    .quiz-summary.show { display: block; animation: fadeIn 0.3s ease; }
+
+    /* ==========================================================================
+       7. HOẠT ĐỘNG 2: CÔNG THỨC VÀNG & XƯỞNG VẼ BIỂU ĐỒ
+       ========================================================================== */
+    .gold-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-top: 6px solid var(--primary); border-radius: 18px;
+      padding: 16px 18px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .gold-card.g-teal { border-top-color: var(--teal); }
+    .gold-card.g-amber { border-top-color: var(--amber); }
+    .gold-head { font-size: 1rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 8px; }
+    .g-teal .gold-head { color: #0f766e; }
+    .g-amber .gold-head { color: #b45309; }
+    .gold-math { font-size: 1.16rem; font-weight: 800; }
+
+    .n-btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .n-btn-row .btn { padding: 8px 14px; font-size: 0.94rem; }
+
+    .slider-panel {
+      background: var(--soft); border: 2px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .slider-row { margin-bottom: 11px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+    input[type="range"] {
+      width: 100%; height: 9px; border-radius: 999px;
+      background: #cbd5e1; outline: none; accent-color: var(--primary); cursor: pointer;
+    }
+
+    .decode-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      border-radius: 16px; padding: 16px 18px;
+    }
+    .decode-title { font-size: 1rem; font-weight: 900; color: #fde047; margin-bottom: 10px; }
+    .decode-line { font-size: 1.06rem; font-weight: 700; padding: 5px 0; color: #f1f5f9; }
+
+    /* ==========================================================================
+       8. HOẠT ĐỘNG 3: LUYỆN TẬP TỰ LUẬN (6 ĐỀ CÂU 4 – 1,0 ĐIỂM)
+       ========================================================================== */
+    .essay-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 16px; padding: 12px 16px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .essay-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .essay-tab {
+      border: 2px solid var(--border); background: var(--soft); color: var(--muted);
+      font-family: inherit; font-size: 0.94rem; font-weight: 800;
+      padding: 8px 14px; border-radius: 11px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .essay-tab:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .essay-tab.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+    .essay-tab .tick { display: none; font-weight: 900; color: var(--ok); }
+    .essay-tab.done { border-color: var(--ok); }
+    .essay-tab.done .tick { display: inline; }
+    .essay-tab.active.done .tick { color: #fde047; }
+
+    .timer-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .timer-disp {
+      background: #0f172a; color: #fde047; padding: 7px 14px;
+      border-radius: 10px; font-weight: 900; font-size: 1.04rem; min-width: 82px; text-align: center;
+    }
+
+    .exam-part-box {
+      background: var(--soft); border: 2px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .exam-part-head { font-size: 0.98rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 10px; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .field-item label { display: block; font-size: 0.9rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    .field-control {
+      width: 100%; padding: 10px 12px; border: 2.5px solid var(--border);
+      border-radius: 11px; background: #fff; font-family: inherit;
+      font-size: 1.02rem; font-weight: 800; color: var(--text); outline: none;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .field-control:focus { border-color: var(--primary); }
+    .field-control.inp-ok { border-color: var(--ok); background: var(--ok-bg); color: #166534; }
+    .field-control.inp-err { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+
+    .sol-box {
+      display: none; margin-top: 14px; background: #f8fafc;
+      border: 2px dashed #94a3b8; border-radius: 14px; padding: 14px 18px;
+    }
+    .sol-box.show { display: block; animation: fadeIn 0.22s ease; }
+    .sol-step { padding: 6px 0; font-size: 1.03rem; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+    .sol-step:last-child { border-bottom: none; }
+
+    @media (max-width: 1040px) {
+      .grid-3, .grid-2col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .main-wrapper { padding: 12px; }
+      .mcq-grid, .field-grid { grid-template-columns: 1fr; }
+      .sec-title { font-size: 1.24rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== THANH TIÊU ĐỀ & ĐIỀU HƯỚNG 3 HOẠT ĐỘNG ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">◔</div>
+        <div class="brand-text">
+          <span>Ôn tập Học kì I • Toán 7 • Câu 4 (1,0 điểm)</span>
+          <h1>Đọc và Phân Tích Biểu Đồ Hình Quạt Tròn</h1>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng 3 hoạt động">
+        <button class="nav-btn active" data-sec="sec1">1. Trắc nghiệm khởi động</button>
+        <button class="nav-btn" data-sec="sec2">2. Công thức &amp; Xưởng biểu đồ</button>
+        <button class="nav-btn" data-sec="sec3">3. Luyện tập Tự luận (6 đề)</button>
+      </nav>
+
+      <div class="header-tools">
+        <button id="btnSound" class="tool-btn"><span id="soundIcon">🔊</span> <span id="soundLabel">Âm thanh</span></button>
+        <button id="btnFullscreen" class="tool-btn">⛶ Trình chiếu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+
+    <!-- ====================================================================
+         HOẠT ĐỘNG 1: TRẮC NGHIỆM KHỞI ĐỘNG "MẮT THẦN ĐỌC BIỂU ĐỒ" (6 CÂU)
+         ==================================================================== -->
+    <section id="sec1" class="activity-sec active">
+      <div class="sec-banner">
+        <div>
+          <h2 class="sec-title">👁️ Hoạt động 1: Trắc nghiệm khởi động — "Mắt thần đọc biểu đồ"</h2>
+          <p class="sec-sub">Khởi động nhanh 6 câu hỏi về tỉ lệ phần trăm, đọc giá trị lớn nhất/nhỏ nhất, tính số lượng và góc ở tâm.</p>
+        </div>
+        <div class="pill-stat">⭐ Điểm: <span id="qScore">0</span> / 6</div>
+      </div>
+
+      <div class="card">
+        <div id="quizActiveView">
+          <div class="progress-wrap">
+            <span style="font-weight: 900; color: var(--primary-dark);" id="qProgLbl">Câu 1 / 6</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="qProgFill"></div></div>
+          </div>
+
+          <div class="grid-2col">
+            <div class="pie-stage">
+              <svg id="svgQuizPie" viewBox="0 0 500 320" aria-label="Biểu đồ hình quạt tròn minh họa câu hỏi"></svg>
+              <div class="pie-hint">👆 Bấm vào từng lát quạt hoặc chú thích để tách nổi bật</div>
+            </div>
+
+            <div>
+              <div class="q-title" id="qTitle"></div>
+              <div class="mcq-grid" id="qMcqGrid"></div>
+              <div class="feedback-box" id="qExplain"></div>
+              <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" id="btnNextQuiz" style="display: none;">Câu tiếp theo →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Màn hình tổng kết sau câu 6 -->
+        <div class="quiz-summary" id="quizSummaryView">
+          <div style="font-size: 3.6rem; margin-bottom: 6px;" id="qSumIcon">🏆</div>
+          <h3 style="font-size: 1.7rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 8px;" id="qSumTitle"></h3>
+          <p style="font-size: 1.12rem; color: var(--muted); font-weight: 600; margin-bottom: 22px;" id="qSumDesc"></p>
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" id="btnReplayQuiz">🔄 Chơi lại</button>
+            <button class="btn btn-teal" onclick="switchSec('sec2')">Sang Xưởng vẽ biểu đồ →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HOẠT ĐỘNG 2: CÔNG THỨC VÀNG & XƯỞNG VẼ GIẢI MÃ BIỂU ĐỒ
+         ==================================================================== -->
+    <section id="sec2" class="activity-sec">
+      <div class="sec-banner">
+        <div>
+          <h2 class="sec-title">📘 Hoạt động 2: Công thức vàng &amp; Phòng thí nghiệm Biểu đồ quạt tròn</h2>
+          <p class="sec-sub">Chốt 3 công thức cốt lõi và tự chỉnh tỉ lệ % để quan sát số học sinh cùng góc ở tâm thay đổi tức thì.</p>
+        </div>
+      </div>
+
+      <!-- 3 thẻ Công thức vàng chuẩn LaTeX -->
+      <div class="grid-3">
+        <div class="gold-card">
+          <div class="gold-head">1. Quy tắc tổng tỉ lệ phần trăm</div>
+          <div class="gold-math">
+            <span class="math" data-tex="p_1 + p_2 + \dots + p_k = 100\%"></span>
+          </div>
+        </div>
+
+        <div class="gold-card g-teal">
+          <div class="gold-head">2. Tính số lượng đối tượng (chiếm p%)</div>
+          <div class="gold-math">
+            <span class="math" data-tex="\text{Số lượng} = N \cdot \dfrac{p}{100}"></span>
+          </div>
+        </div>
+
+        <div class="gold-card g-amber">
+          <div class="gold-head">3. Tính góc ở tâm của hình quạt</div>
+          <div class="gold-math">
+            <span class="math" data-tex="\text{Góc ở tâm} = 360^\circ \cdot \dfrac{p}{100}"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phòng thí nghiệm "XƯỞNG VẼ & GIẢI MÃ BIỂU ĐỒ" -->
+      <div class="card">
+        <h3 style="font-size: 1.22rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 14px;">
+          🔬 Phòng thí nghiệm: "XƯỞNG VẼ &amp; GIẢI MÃ BIỂU ĐỒ"
+        </h3>
+
+        <div class="grid-2col">
+          <div class="pie-stage">
+            <svg id="svgLabPie" viewBox="0 0 500 330" aria-label="Biểu đồ quạt tròn tương tác trong xưởng vẽ"></svg>
+            <div class="pie-hint">👆 Bấm trực tiếp vào lát quạt A, B, C hoặc D để giải mã số lượng &amp; góc ở tâm</div>
+          </div>
+
+          <div>
+            <div style="font-weight: 800; font-size: 0.92rem; color: var(--muted); margin-bottom: 6px;">
+              Chọn nhanh Tổng số học sinh (N):
+            </div>
+            <div class="n-btn-row" id="labNRow">
+              <button class="btn btn-secondary" data-n="160">N = 160</button>
+              <button class="btn btn-secondary active-pill" data-n="200">N = 200</button>
+              <button class="btn btn-secondary" data-n="240">N = 240</button>
+              <button class="btn btn-secondary" data-n="250">N = 250</button>
+              <button class="btn btn-secondary" data-n="300">N = 300</button>
+            </div>
+
+            <div class="slider-panel">
+              <div class="slider-row">
+                <div class="slider-head"><span style="color:#2563eb;">■ Nhóm A (%):</span><span id="labValA" style="color:#2563eb;">40%</span></div>
+                <input type="range" id="slLabA" min="5" max="70" step="5" value="40" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span style="color:#0d9488;">■ Nhóm B (%):</span><span id="labValB" style="color:#0d9488;">25%</span></div>
+                <input type="range" id="slLabB" min="5" max="70" step="5" value="25" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span style="color:#f59e0b;">■ Nhóm C (%):</span><span id="labValC" style="color:#d97706;">20%</span></div>
+                <input type="range" id="slLabC" min="5" max="70" step="5" value="20" />
+              </div>
+              <div style="font-weight: 900; font-size: 0.96rem; color: #7c3aed; margin-top: 8px; display: flex; justify-content: space-between;">
+                <span>■ Nhóm D (tự động = 100% − A − B − C):</span>
+                <span id="labValD">15%</span>
+              </div>
+            </div>
+
+            <!-- Bảng giải mã LaTeX cho lát quạt đang chọn -->
+            <div class="decode-card" id="labDecodeCard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HOẠT ĐỘNG 3: LUYỆN TẬP TỰ LUẬN CHUẨN ĐỀ THI HK1 (6 ĐỀ CÂU 4 – 1,0Đ)
+         ==================================================================== -->
+    <section id="sec3" class="activity-sec">
+      <div class="sec-banner">
+        <div>
+          <h2 class="sec-title">📝 Hoạt động 3: Luyện tập Tự luận chuẩn đề thi HK1 (6 đề Câu 4 — 1,0 điểm/đề)</h2>
+          <p class="sec-sub">Trích sát Bộ 10 đề Toán 7: mỗi ý nhỏ đúng cộng 0,25 điểm, hỗ trợ gợi ý từng bước và lời giải chuẩn LaTeX.</p>
+        </div>
+      </div>
+
+      <!-- Thanh chọn 6 đề + Điểm tích lũy + Đồng hồ -->
+      <div class="essay-topbar">
+        <div class="essay-tabs" id="essayTabs"></div>
+
+        <div class="timer-box">
+          <div class="pill-stat" style="padding: 6px 14px; font-size: 0.96rem;">🏆 Tích lũy: <span id="totalScoreVal">0,00</span> / 6,00 đ</div>
+          <div class="timer-disp" id="timerDisp">00:00</div>
+          <button class="btn btn-secondary" id="btnTimerToggle" style="padding: 7px 11px; font-size: 0.88rem;">▶ Bắt đầu</button>
+          <button class="btn btn-secondary" id="btnTimerReset" style="padding: 7px 11px; font-size: 0.88rem;">↺ 00:00</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2col">
+          <!-- Cột trái: Biểu đồ quạt tròn SVG lớn, sắc nét -->
+          <div class="pie-stage">
+            <svg id="svgEssayPie" viewBox="0 0 500 340" aria-label="Biểu đồ hình quạt tròn của đề tự luận"></svg>
+            <div class="pie-hint">👆 Bấm vào từng lát quạt để tách nổi bật khi phân tích đề</div>
+          </div>
+
+          <!-- Cột phải: Đề bài + 2 ý a, b tương tác + Chấm điểm & Lời giải -->
+          <div>
+            <div style="font-size: 0.9rem; font-weight: 900; color: var(--primary); text-transform: uppercase; margin-bottom: 6px;" id="essayBadge"></div>
+            <div style="font-size: 1.08rem; font-weight: 700; margin-bottom: 14px;" id="essayPrompt"></div>
+
+            <!-- Ý a (0,5đ): 2 dropdown -->
+            <div class="exam-part-box">
+              <div class="exam-part-head" id="essayPartATitle"></div>
+              <div class="field-grid">
+                <div class="field-item">
+                  <label for="selMax" id="lblMax">Nhiều nhất (0,25đ):</label>
+                  <select id="selMax" class="field-control"></select>
+                </div>
+                <div class="field-item">
+                  <label for="selMin" id="lblMin">Ít nhất (0,25đ):</label>
+                  <select id="selMin" class="field-control"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ý b (0,5đ): 2 ô nhập số -->
+            <div class="exam-part-box">
+              <div class="exam-part-head" id="essayPartBTitle"></div>
+              <div class="field-grid">
+                <div class="field-item">
+                  <label for="inpB1" id="lblB1"></label>
+                  <input type="number" id="inpB1" class="field-control" placeholder="Nhập số HS..." autocomplete="off" />
+                </div>
+                <div class="field-item">
+                  <label for="inpB2" id="lblB2"></label>
+                  <input type="number" id="inpB2" class="field-control" placeholder="Nhập số HS..." autocomplete="off" />
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-primary" id="btnGradeEssay">✔ Chấm điểm đề này</button>
+              <button class="btn btn-amber" id="btnHintEssay">💡 Gợi ý từng bước</button>
+              <button class="btn btn-secondary" id="btnSolEssay">📖 Xem lời giải chuẩn</button>
+              <button class="btn btn-secondary" id="btnResetEssay">↺ Làm lại đề</button>
+            </div>
+
+            <div class="feedback-box" id="essayFeedback"></div>
+            <div class="sol-box" id="essaySolBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. HỆ THỐNG HIỂN THỊ CÔNG THỨC TOÁN 2 LỚP (KATEX + PARSER ĐỆ QUY)
+       ========================================================================== */
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function mathSpan(tex) {
+      return `<span class="math" data-tex="${escapeAttr(tex)}"></span>`;
+    }
+
+    function extractBraced(src, openIdx) {
+      if (src[openIdx] !== '{') return null;
+      let depth = 0;
+      for (let i = openIdx; i < src.length; i++) {
+        if (src[i] === '\\') { i++; continue; }
+        if (src[i] === '{') depth++;
+        else if (src[i] === '}') {
+          depth--;
+          if (depth === 0) return { content: src.slice(openIdx + 1, i), end: i + 1 };
+        }
+      }
+      return null;
+    }
+
+    function parseLatexInner(src) {
+      let out = '', i = 0;
+      while (i < src.length) {
+        if (src.startsWith('\\dfrac', i) || src.startsWith('\\frac', i)) {
+          const len = src.startsWith('\\dfrac', i) ? 6 : 5;
+          let p = i + len;
+          while (p < src.length && src[p] === ' ') p++;
+          const num = extractBraced(src, p);
+          if (num) {
+            let q = num.end;
+            while (q < src.length && src[q] === ' ') q++;
+            const den = extractBraced(src, q);
+            if (den) {
+              out += `<span class="m-frac"><span class="m-num">${parseLatexInner(num.content)}</span><span class="m-den">${parseLatexInner(den.content)}</span></span>`;
+              i = den.end; continue;
+            }
+          }
+        }
+        if (src.startsWith('\\text', i)) {
+          let p = i + 5;
+          while (p < src.length && src[p] === ' ') p++;
+          const txt = extractBraced(src, p);
+          if (txt) {
+            out += `<span style="font-family:var(--font);font-weight:700;">${txt.content}</span>`;
+            i = txt.end; continue;
+          }
+        }
+        if (src[i] === '^') {
+          if (src.startsWith('^\\circ', i)) { out += '°'; i += 6; continue; }
+          if (src[i + 1] === '{') {
+            const e = extractBraced(src, i + 1);
+            if (e) { out += `<sup>${parseLatexInner(e.content)}</sup>`; i = e.end; continue; }
+          } else if (i + 1 < src.length) {
+            out += `<sup>${src[i + 1]}</sup>`; i += 2; continue;
+          }
+        }
+        if (src[i] === '_') {
+          if (src[i + 1] === '{') {
+            const e = extractBraced(src, i + 1);
+            if (e) { out += `<sub>${parseLatexInner(e.content)}</sub>`; i = e.end; continue; }
+          } else if (i + 1 < src.length) {
+            out += `<sub>${src[i + 1]}</sub>`; i += 2; continue;
+          }
+        }
+        if (src[i] === '\\') {
+          const m = src.slice(i).match(/^\\([a-zA-Z]+|%|,|;)/);
+          if (m) {
+            const map = {
+              cdot: ' · ', times: ' × ', approx: ' ≈ ', '%': '%', dots: '…',
+              Rightarrow: ' ⇒ ', circ: '°', quad: '&nbsp;&nbsp;', ',': '&thinsp;', ';': '&nbsp;'
+            };
+            out += map[m[1]] !== undefined ? map[m[1]] : '';
+            i += m[0].length; continue;
+          }
+        }
+        if (src[i] === '{') {
+          const blk = extractBraced(src, i);
+          if (blk) { out += parseLatexInner(blk.content); i = blk.end; continue; }
+        }
+        const ch = src[i];
+        out += ch === '-' ? '−' : ch;
+        i++;
+      }
+      return out;
+    }
+
+    function latexToHtml(tex) {
+      return `<span class="m-wrap">${parseLatexInner(tex)}</span>`;
+    }
+
+    function renderMathIn(rootEl) {
+      if (!rootEl) return;
+      const hasKatex = Boolean(window.katex && typeof window.katex.renderToString === 'function');
+      rootEl.querySelectorAll('.math[data-tex]').forEach(el => {
+        const tex = el.getAttribute('data-tex') || '';
+        if (hasKatex) {
+          try { el.innerHTML = window.katex.renderToString(tex, { throwOnError: false }); return; } catch (_) {}
+        }
+        el.innerHTML = latexToHtml(tex);
+      });
+    }
+
+    function renderAllMath() { renderMathIn(document); }
+    window.renderAllMath = renderAllMath;
+
+    /* ==========================================================================
+       2. ÂM THANH PHẢN HỒI WEB AUDIO API (100% OFFLINE)
+       ========================================================================== */
+    const SoundFX = {
+      ctx: null, enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f, dur, type = 'sine', vol = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init(); if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + dur + 0.02);
+        } catch (_) {}
+      },
+      click() { this.tone(540, 0.055, 'triangle', 0.08); },
+      step()  { this.tone(440, 0.08, 'sine', 0.1); this.tone(620, 0.1, 'sine', 0.1, 0.05); },
+      ok()    { this.tone(523, 0.1, 'sine', 0.13, 0); this.tone(659, 0.1, 'sine', 0.13, 0.08); this.tone(784, 0.18, 'sine', 0.14, 0.15); },
+      err()   { this.tone(240, 0.12, 'sawtooth', 0.09, 0); this.tone(185, 0.16, 'sawtooth', 0.09, 0.1); },
+      win()   { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.14, i * 0.09)); }
+    };
+
+    const btnSound = document.getElementById('btnSound');
+    btnSound.addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('soundIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = SoundFX.enabled ? 'Âm thanh' : 'Đã tắt';
+      btnSound.classList.toggle('muted', !SoundFX.enabled);
+      if (SoundFX.enabled) SoundFX.click();
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      SoundFX.click();
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    /* ==========================================================================
+       3. ĐIỀU HƯỚNG 3 HOẠT ĐỘNG
+       ========================================================================== */
+    function switchSec(secId) {
+      SoundFX.click();
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === secId));
+      document.querySelectorAll('.activity-sec').forEach(s => s.classList.toggle('active', s.id === secId));
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchSec(b.dataset.sec)));
+
+    /* ==========================================================================
+       4. BỘ VẼ BIỂU ĐỒ HÌNH QUẠT TRÒN SVG SẮC NÉT (KHÔNG CHỒNG LẤP NHÃN + EXPLODE)
+       ========================================================================== */
+    const PIE_COLORS = ['#3b82f6', '#14b8a6', '#f59e0b', '#a855f7'];
+
+    function renderPieSVG(svgEl, items, opts = {}) {
+      // items: [{ name, pct, labelOverride? }]
+      // opts: { title, activeIdx, onSelect(idx) }
+      const W = 500, H = opts.height || 330;
+      const cx = 165, cy = H / 2 + 12, R = 112;
+      let startDeg = -90;
+
+      let slicesHTML = '';
+      let legendHTML = '';
+
+      items.forEach((it, idx) => {
+        const pct = Math.max(0, it.pct);
+        const sweepDeg = (pct / 100) * 360;
+        const endDeg = startDeg + sweepDeg;
+        const midDeg = startDeg + sweepDeg / 2;
+        const rad1 = (startDeg * Math.PI) / 180;
+        const rad2 = (endDeg * Math.PI) / 180;
+        const radMid = (midDeg * Math.PI) / 180;
+
+        const isActive = opts.activeIdx === idx;
+        const shift = isActive ? 11 : 0;
+        const tx = (shift * Math.cos(radMid)).toFixed(1);
+        const ty = (shift * Math.sin(radMid)).toFixed(1);
+        const col = PIE_COLORS[idx % PIE_COLORS.length];
+        const pctLabel = it.labelOverride || `${pct}%`;
+
+        let pathD = '';
+        if (pct >= 99.9) {
+          pathD = `M ${cx} ${cy - R} A ${R} ${R} 0 1 0 ${cx} ${cy + R} A ${R} ${R} 0 1 0 ${cx} ${cy - R} Z`;
+        } else if (pct > 0) {
+          const x1 = cx + R * Math.cos(rad1), y1 = cy + R * Math.sin(rad1);
+          const x2 = cx + R * Math.cos(rad2), y2 = cy + R * Math.sin(rad2);
+          const largeArc = sweepDeg > 180 ? 1 : 0;
+          pathD = `M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
+        }
+
+        // Nhãn % đặt bên trong lát quạt (nếu >= 10%), nếu nhỏ hơn thì đặt sát viền ngoài
+        let pctTextSVG = '';
+        if (pct > 0) {
+          const rLbl = pct >= 10 ? R * 0.62 : R + 16;
+          const lx = cx + rLbl * Math.cos(radMid);
+          const ly = cy + rLbl * Math.sin(radMid) + 5;
+          const fillTxt = pct >= 10 ? '#ffffff' : '#0f172a';
+          pctTextSVG = `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="${pct >= 10 ? 15 : 13}" font-weight="900" fill="${fillTxt}" pointer-events="none">${pctLabel}</text>`;
+        }
+
+        slicesHTML += `
+          <g class="pie-slice" data-idx="${idx}" transform="translate(${tx}, ${ty})">
+            <path d="${pathD}" fill="${col}" stroke="#ffffff" stroke-width="${isActive ? 3.5 : 2.5}" stroke-linejoin="round" />
+            ${pctTextSVG}
+          </g>
+        `;
+
+        // Chú thích sạch sẽ bên phải (x = 308) — đảm bảo 100% không bao giờ chồng lấp chữ
+        const legY = 82 + idx * 54;
+        legendHTML += `
+          <g class="pie-legend-row" data-idx="${idx}">
+            <rect x="304" y="${legY - 18}" width="184" height="42" rx="10"
+                  fill="${isActive ? '#eff6ff' : '#ffffff'}"
+                  stroke="${isActive ? col : '#e2e8f0'}" stroke-width="${isActive ? 2.5 : 1.5}" />
+            <rect x="315" y="${legY - 6}" width="18" height="18" rx="5" fill="${col}" />
+            <text x="342" y="${legY + 1}" font-size="13.5" font-weight="800" fill="#0f172a">${it.name}</text>
+            <text x="342" y="${legY + 17}" font-size="12.5" font-weight="900" fill="${col}">${pctLabel}</text>
+          </g>
+        `;
+
+        startDeg = endDeg;
+      });
+
+      svgEl.innerHTML = `
+        <rect width="${W}" height="${H}" fill="#fbfdff" />
+        <text x="${W / 2}" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#1e3a8a">${opts.title || ''}</text>
+        ${slicesHTML}
+        ${legendHTML}
+      `;
+
+      if (typeof opts.onSelect === 'function') {
+        svgEl.querySelectorAll('[data-idx]').forEach(el => {
+          el.addEventListener('click', () => {
+            SoundFX.click();
+            opts.onSelect(Number(el.dataset.idx));
+          });
+        });
+      }
+    }
+
+    /* ==========================================================================
+       5. HOẠT ĐỘNG 1: TRẮC NGHIỆM KHỞI ĐỘNG (6 CÂU)
+       ========================================================================== */
+    const QUIZ_DATA = [
+      {
+        title: 'Tổng tỉ lệ phần trăm cả hình tròn',
+        items: [{ name: 'Nhóm 1', pct: 35 }, { name: 'Nhóm 2', pct: 25 }, { name: 'Nhóm 3', pct: 25 }, { name: 'Nhóm 4', pct: 15 }],
+        q: 'Câu 1: Trong một biểu đồ hình quạt tròn, tổng tỉ lệ phần trăm của tất cả các thành phần luôn bằng bao nhiêu?',
+        opts: ['50%', '100%', '180%', '360%'], ans: 1,
+        exp: () => `Cả hình tròn biểu diễn toàn bộ tổng thể nên tổng các tỉ lệ phần trăm luôn bằng ${mathSpan('100\\%')}.`
+      },
+      {
+        title: 'Tìm tỉ lệ phần trăm còn thiếu x%',
+        items: [{ name: 'Nhóm A', pct: 45 }, { name: 'Nhóm B', pct: 25 }, { name: 'Nhóm C', pct: 20 }, { name: 'Nhóm D', pct: 10, labelOverride: 'x%' }],
+        q: 'Câu 2: Biểu đồ quạt tròn biểu diễn tỉ lệ 4 nhóm (45%, 25%, 20%, x%). Tìm giá trị còn thiếu x%?',
+        opts: ['5%', '10%', '15%', '20%'], ans: 1,
+        exp: () => `Ta có: ${mathSpan('x\\% = 100\\% - (45\\% + 25\\% + 20\\%) = 10\\%')}.`
+      },
+      {
+        title: 'Tỉ lệ đồ uống yêu thích',
+        items: [{ name: 'Trà sữa', pct: 40 }, { name: 'Nước cam', pct: 30 }, { name: 'Sinh tố', pct: 20 }, { name: 'Nước lọc', pct: 10 }],
+        q: 'Câu 3: Quan sát biểu đồ tỉ lệ đồ uống yêu thích. Đồ uống được yêu thích nhiều nhất và ít nhất lần lượt là:',
+        opts: ['Trà sữa và Nước lọc', 'Nước cam và Nước lọc', 'Trà sữa và Sinh tố', 'Sinh tố và Nước lọc'], ans: 0,
+        exp: () => `Trà sữa chiếm tỉ lệ lớn nhất (${mathSpan('40\\%')}) và Nước lọc chiếm tỉ lệ nhỏ nhất (${mathSpan('10\\%')}).`
+      },
+      {
+        title: 'Môn thể thao (N = 200 học sinh)',
+        items: [{ name: 'Bóng đá', pct: 40 }, { name: 'Cầu lông', pct: 25 }, { name: 'Bơi lội', pct: 20 }, { name: 'Bóng rổ', pct: 15 }],
+        q: 'Câu 4: Khối 7 có 200 học sinh, trong đó 25% thích môn Cầu lông. Số học sinh thích Cầu lông là bao nhiêu?',
+        opts: ['25 học sinh', '40 học sinh', '50 học sinh', '80 học sinh'], ans: 2,
+        exp: () => `Số học sinh thích Cầu lông là: ${mathSpan('200 \\cdot \\dfrac{25}{100} = 50\\text{ (học sinh)}')}.`
+      },
+      {
+        title: 'Hình quạt tròn chiếm 50%',
+        items: [{ name: 'Nửa hình tròn', pct: 50 }, { name: 'Phần còn lại', pct: 50 }],
+        q: 'Câu 5: Một hình quạt tròn chiếm 50% cả hình tròn thì có góc ở tâm bằng bao nhiêu độ?',
+        opts: ['90°', '120°', '180°', '360°'], ans: 2,
+        exp: () => `Góc ở tâm tương ứng là: ${mathSpan('360^\\circ \\cdot \\dfrac{50}{100} = 180^\\circ')}.`
+      },
+      {
+        title: 'Phương tiện đến trường (N = 300 HS)',
+        items: [{ name: 'Xe đạp', pct: 50 }, { name: 'Đi bộ', pct: 25 }, { name: 'Xe buýt', pct: 15 }, { name: 'Phụ huynh chở', pct: 10 }],
+        q: 'Câu 6: Khối 7 có 300 học sinh, số học sinh đi xe buýt chiếm 15%. Số học sinh đi xe buýt là bao nhiêu?',
+        opts: ['30 học sinh', '45 học sinh', '60 học sinh', '75 học sinh'], ans: 1,
+        exp: () => `Số học sinh đi xe buýt là: ${mathSpan('300 \\cdot \\dfrac{15}{100} = 45\\text{ (học sinh)}')}.`
+      }
+    ];
+
+    let qIdx = 0, qScore = 0, qAnswered = false, qPieActive = -1;
+
+    function renderQuizCard() {
+      qAnswered = false;
+      qPieActive = -1;
+      const item = QUIZ_DATA[qIdx];
+      document.getElementById('qProgLbl').textContent = `Câu ${qIdx + 1} / ${QUIZ_DATA.length}`;
+      document.getElementById('qProgFill').style.width = `${(qIdx / QUIZ_DATA.length) * 100}%`;
+
+      const drawQPie = () => {
+        renderPieSVG(document.getElementById('svgQuizPie'), item.items, {
+          title: item.title,
+          height: 320,
+          activeIdx: qPieActive,
+          onSelect: idx => { qPieActive = qPieActive === idx ? -1 : idx; drawQPie(); }
+        });
+      };
+      drawQPie();
+
+      document.getElementById('qTitle').textContent = item.q;
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('qMcqGrid').innerHTML = item.opts.map((o, i) => `
+        <button class="mcq-btn" onclick="pickQuizOpt(${i}, this)">
+          <span class="opt-let">${letters[i]}</span>
+          <span>${o}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('qExplain').className = 'feedback-box';
+      document.getElementById('btnNextQuiz').style.display = 'none';
+    }
+
+    function pickQuizOpt(i, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = QUIZ_DATA[qIdx];
+      document.querySelectorAll('#qMcqGrid .mcq-btn').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add('opt-ok');
+      });
+
+      const exp = document.getElementById('qExplain');
+      if (i === item.ans) {
+        qScore++;
+        document.getElementById('qScore').textContent = qScore;
+        SoundFX.ok();
+        exp.className = 'feedback-box show ok';
+        exp.innerHTML = `✅ <strong>Chính xác!</strong> ${item.exp()}`;
+      } else {
+        btn.classList.add('opt-err');
+        SoundFX.err();
+        exp.className = 'feedback-box show err';
+        exp.innerHTML = `❌ <strong>Chưa đúng!</strong> ${item.exp()}`;
+      }
+      renderMathIn(exp);
+      document.getElementById('qProgFill').style.width = `${((qIdx + 1) / QUIZ_DATA.length) * 100}%`;
+
+      const nb = document.getElementById('btnNextQuiz');
+      nb.textContent = qIdx === QUIZ_DATA.length - 1 ? '🏁 Xem tổng kết' : 'Câu tiếp theo →';
+      nb.style.display = 'inline-flex';
+    }
+
+    document.getElementById('btnNextQuiz').addEventListener('click', () => {
+      SoundFX.click();
+      if (qIdx < QUIZ_DATA.length - 1) { qIdx++; renderQuizCard(); }
+      else {
+        document.getElementById('quizActiveView').style.display = 'none';
+        document.getElementById('quizSummaryView').classList.add('show');
+        SoundFX.win();
+        document.getElementById('qSumIcon').textContent = qScore >= 5 ? '🏆' : '⭐';
+        document.getElementById('qSumTitle').textContent = `Bạn đã trả lời đúng ${qScore} / 6 câu!`;
+        document.getElementById('qSumDesc').textContent = qScore === 6
+          ? 'Tuyệt vời! Đôi mắt thần đọc biểu đồ của bạn đã sẵn sàng chinh phục trọn vẹn 1,0 điểm Câu 4!'
+          : 'Khởi động rất tốt! Hãy sang Xưởng vẽ biểu đồ để nắm chắc công thức nhé.';
+      }
+    });
+
+    document.getElementById('btnReplayQuiz').addEventListener('click', () => {
+      SoundFX.click();
+      qIdx = 0; qScore = 0;
+      document.getElementById('qScore').textContent = 0;
+      document.getElementById('quizSummaryView').classList.remove('show');
+      document.getElementById('quizActiveView').style.display = 'block';
+      renderQuizCard();
+    });
+
+    /* ==========================================================================
+       6. HOẠT ĐỘNG 2: XƯỞNG VẼ & GIẢI MÃ BIỂU ĐỒ (PHÒNG THÍ NGHIỆM)
+       ========================================================================== */
+    let labN = 200;
+    let labPcts = [40, 25, 20, 15]; // A, B, C, D
+    let labActiveSlice = 0;
+
+    function syncLabSliders(changedIdx) {
+      let a = Number(document.getElementById('slLabA').value);
+      let b = Number(document.getElementById('slLabB').value);
+      let c = Number(document.getElementById('slLabC').value);
+
+      // Đảm bảo tổng A + B + C <= 95 để D >= 5% (không bị âm)
+      const maxSum = 95;
+      if (a + b + c > maxSum) {
+        if (changedIdx === 0) a = Math.max(5, maxSum - b - c);
+        else if (changedIdx === 1) b = Math.max(5, maxSum - a - c);
+        else c = Math.max(5, maxSum - a - b);
+        document.getElementById('slLabA').value = a;
+        document.getElementById('slLabB').value = b;
+        document.getElementById('slLabC').value = c;
+      }
+      const d = 100 - a - b - c;
+      labPcts = [a, b, c, d];
+      renderLab();
+    }
+
+    function renderLab() {
+      const [a, b, c, d] = labPcts;
+      document.getElementById('labValA').textContent = `${a}%`;
+      document.getElementById('labValB').textContent = `${b}%`;
+      document.getElementById('labValC').textContent = `${c}%`;
+      document.getElementById('labValD').textContent = `${d}%`;
+
+      const items = [
+        { name: 'Nhóm A', pct: a },
+        { name: 'Nhóm B', pct: b },
+        { name: 'Nhóm C', pct: c },
+        { name: 'Nhóm D', pct: d }
+      ];
+
+      renderPieSVG(document.getElementById('svgLabPie'), items, {
+        title: `Biểu đồ tỉ lệ % (Tổng N = ${labN} học sinh)`,
+        height: 330,
+        activeIdx: labActiveSlice,
+        onSelect: idx => { labActiveSlice = idx; renderLab(); }
+      });
+
+      const cur = items[labActiveSlice];
+      const countVal = (labN * cur.pct) / 100;
+      const degVal = (360 * cur.pct) / 100;
+      const countStr = Number.isInteger(countVal) ? countVal : countVal.toFixed(1).replace('.', ',');
+      const degStr = Number.isInteger(degVal) ? degVal : degVal.toFixed(1).replace('.', ',');
+
+      const decodeEl = document.getElementById('labDecodeCard');
+      decodeEl.innerHTML = `
+        <div class="decode-title">🔎 Đang giải mã: ${cur.name} (${cur.pct}%)</div>
+        <div class="decode-line">• Số học sinh: ${mathSpan(`${labN} \\cdot \\dfrac{${cur.pct}}{100} = ${countStr}\\text{ (học sinh)}`)}</div>
+        <div class="decode-line">• Góc ở tâm: ${mathSpan(`360^\\circ \\cdot \\dfrac{${cur.pct}}{100} = ${degStr}^\\circ`)}</div>
+      `;
+      renderMathIn(decodeEl);
+    }
+
+    document.querySelectorAll('#labNRow .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.click();
+        labN = Number(btn.dataset.n);
+        document.querySelectorAll('#labNRow .btn').forEach(x => x.classList.toggle('active-pill', x === btn));
+        renderLab();
+      });
+    });
+
+    document.getElementById('slLabA').addEventListener('input', () => syncLabSliders(0));
+    document.getElementById('slLabB').addEventListener('input', () => syncLabSliders(1));
+    document.getElementById('slLabC').addEventListener('input', () => syncLabSliders(2));
+
+    /* ==========================================================================
+       7. HOẠT ĐỘNG 3: LUYỆN TẬP TỰ LUẬN (6 ĐỀ CÂU 4 – 1,0 ĐIỂM/ĐỀ)
+       ========================================================================== */
+    const ESSAY_EXAMS = [
+      {
+        code: 'Đề 01', N: 200,
+        title: 'Môn thể thao yêu thích (200 HS khối 7)',
+        prompt: 'Biểu đồ hình quạt tròn biểu diễn tỉ lệ phần trăm các môn thể thao yêu thích của 200 học sinh khối 7.',
+        items: [{ name: 'Bóng đá', pct: 40 }, { name: 'Cầu lông', pct: 25 }, { name: 'Bơi lội', pct: 20 }, { name: 'Bóng rổ', pct: 15 }],
+        partATitle: 'a) (0,5 điểm) Nêu tên môn thể thao được yêu thích nhiều nhất và ít nhất:',
+        maxAns: 'Bóng đá', minAns: 'Bóng rổ',
+        partBTitle: 'b) (0,5 điểm) Tính số lượng học sinh yêu thích môn Bóng đá và môn Cầu lông:',
+        b1Name: 'Bóng đá', b1Pct: 40, b1Ans: 80,
+        b2Name: 'Cầu lông', b2Pct: 25, b2Ans: 50
+      },
+      {
+        code: 'Đề 02', N: 240,
+        title: 'Loại sách yêu thích (240 HS khối 7)',
+        prompt: 'Biểu đồ hình quạt tròn biểu diễn tỉ lệ phần trăm các loại sách yêu thích của 240 học sinh khối 7.',
+        items: [{ name: 'Truyện tranh', pct: 45 }, { name: 'Khoa học', pct: 25 }, { name: 'Văn học', pct: 20 }, { name: 'Kỹ năng', pct: 10 }],
+        partATitle: 'a) (0,5 điểm) Nêu tên loại sách được yêu thích nhiều nhất và ít nhất:',
+        maxAns: 'Truyện tranh', minAns: 'Kỹ năng',
+        partBTitle: 'b) (0,5 điểm) Tính số lượng học sinh yêu thích Truyện tranh và sách Khoa học:',
+        b1Name: 'Truyện tranh', b1Pct: 45, b1Ans: 108,
+        b2Name: 'Khoa học', b2Pct: 25, b2Ans: 60
+      },
+      {
+        code: 'Đề 03', N: 300,
+        title: 'Phương tiện đến trường (300 HS khối 7)',
+        prompt: 'Biểu đồ hình quạt tròn biểu diễn tỉ lệ phần trăm phương tiện đến trường của 300 học sinh khối 7.',
+        items: [{ name: 'Xe đạp', pct: 50 }, { name: 'Đi bộ', pct: 25 }, { name: 'Xe buýt', pct: 15 }, { name: 'Phụ huynh chở', pct: 10 }],
+        partATitle: 'a) (0,5 điểm) Nêu tên phương tiện sử dụng nhiều nhất và ít nhất:',
+        maxAns: 'Xe đạp', minAns: 'Phụ huynh chở',
+        partBTitle: 'b) (0,5 điểm) Tính số lượng học sinh đi Xe đạp và học sinh Đi bộ:',
+        b1Name: 'Xe đạp', b1Pct: 50, b1Ans: 150,
+        b2Name: 'Đi bộ', b2Pct: 25, b2Ans: 75
+      },
+      {
+        code: 'Đề 04', N: 180,
+        title: 'Câu lạc bộ tham gia (180 HS khối 7)',
+        prompt: 'Biểu đồ hình quạt tròn biểu diễn tỉ lệ phần trăm các câu lạc bộ tham gia của 180 học sinh khối 7.',
+        items: [{ name: 'CLB Âm nhạc', pct: 35 }, { name: 'CLB Mỹ thuật', pct: 30 }, { name: 'CLB Tin học', pct: 20 }, { name: 'CLB Cờ vua', pct: 15 }],
+        partATitle: 'a) (0,5 điểm) Nêu tên câu lạc bộ có nhiều học sinh tham gia nhất và ít nhất:',
+        maxAns: 'CLB Âm nhạc', minAns: 'CLB Cờ vua',
+        partBTitle: 'b) (0,5 điểm) Tính số lượng học sinh tham gia CLB Âm nhạc và CLB Mỹ thuật:',
+        b1Name: 'CLB Âm nhạc', b1Pct: 35, b1Ans: 63,
+        b2Name: 'CLB Mỹ thuật', b2Pct: 30, b2Ans: 54
+      },
+      {
+        code: 'Đề 05', N: 250,
+        title: 'Xếp loại học lực HKI (250 HS khối 7)',
+        prompt: 'Biểu đồ hình quạt tròn biểu diễn tỉ lệ phần trăm xếp loại học lực học kì I của 250 học sinh khối 7.',
+        items: [{ name: 'Khá', pct: 44 }, { name: 'Tốt', pct: 32 }, { name: 'Đạt', pct: 20 }, { name: 'Chưa đạt', pct: 4 }],
+        partATitle: 'a) (0,5 điểm) Nêu tên mức xếp loại chiếm tỉ lệ nhiều nhất và ít nhất:',
+        maxAns: 'Khá', minAns: 'Chưa đạt',
+        partBTitle: 'b) (0,5 điểm) Tính số lượng học sinh xếp loại Khá và xếp loại Tốt:',
+        b1Name: 'Khá', b1Pct: 44, b1Ans: 110,
+        b2Name: 'Tốt', b2Pct: 32, b2Ans: 80
+      },
+      {
+        code: 'Đề 06', N: 300,
+        title: 'Môn học yêu thích (300 HS khối 7)',
+        prompt: 'Biểu đồ hình quạt tròn biểu diễn tỉ lệ phần trăm các môn học yêu thích của 300 học sinh khối 7.',
+        items: [{ name: 'Toán', pct: 40 }, { name: 'Tiếng Anh', pct: 30 }, { name: 'KHTN', pct: 20 }, { name: 'Ngữ văn', pct: 10 }],
+        partATitle: 'a) (0,5 điểm) Nêu tên môn học được yêu thích nhiều nhất và ít nhất:',
+        maxAns: 'Toán', minAns: 'Ngữ văn',
+        partBTitle: 'b) (0,5 điểm) Tính số lượng học sinh yêu thích môn Toán và môn Tiếng Anh:',
+        b1Name: 'Toán', b1Pct: 40, b1Ans: 120,
+        b2Name: 'Tiếng Anh', b2Pct: 30, b2Ans: 90
+      }
+    ];
+
+    let curEssayIdx = 0;
+    let essayPieActive = -1;
+    let essaySolCount = 0;
+    const essayScores = {}; // idx -> 0..1.0
+
+    // Đồng hồ bấm giờ
+    let tSec = 0, tRun = false, tId = null;
+    function updateTimerDisp() {
+      const m = String(Math.floor(tSec / 60)).padStart(2, '0');
+      const s = String(tSec % 60).padStart(2, '0');
+      document.getElementById('timerDisp').textContent = `${m}:${s}`;
+    }
+    document.getElementById('btnTimerToggle').addEventListener('click', () => {
+      SoundFX.click();
+      tRun = !tRun;
+      document.getElementById('btnTimerToggle').textContent = tRun ? '⏸ Tạm dừng' : '▶ Bắt đầu';
+      if (tRun) tId = setInterval(() => { tSec++; updateTimerDisp(); }, 1000);
+      else { clearInterval(tId); tId = null; }
+    });
+    document.getElementById('btnTimerReset').addEventListener('click', () => {
+      SoundFX.click();
+      tRun = false; clearInterval(tId); tId = null; tSec = 0;
+      document.getElementById('btnTimerToggle').textContent = '▶ Bắt đầu';
+      updateTimerDisp();
+    });
+
+    function updateTotalScoreUI() {
+      const total = Object.values(essayScores).reduce((acc, v) => acc + v, 0);
+      document.getElementById('totalScoreVal').textContent = total.toFixed(2).replace('.', ',');
+    }
+
+    function renderEssayTabs() {
+      document.getElementById('essayTabs').innerHTML = ESSAY_EXAMS.map((ex, i) => `
+        <button class="essay-tab ${i === curEssayIdx ? 'active' : ''} ${essayScores[i] === 1 ? 'done' : ''}" onclick="loadEssay(${i})">
+          <span class="tick">✓</span> ${ex.code}
+        </button>
+      `).join('');
+      updateTotalScoreUI();
+    }
+
+    function drawEssayPie() {
+      const ex = ESSAY_EXAMS[curEssayIdx];
+      renderPieSVG(document.getElementById('svgEssayPie'), ex.items, {
+        title: ex.title,
+        height: 340,
+        activeIdx: essayPieActive,
+        onSelect: idx => { essayPieActive = essayPieActive === idx ? -1 : idx; drawEssayPie(); }
+      });
+    }
+
+    function loadEssay(idx) {
+      curEssayIdx = idx;
+      essayPieActive = -1;
+      essaySolCount = 0;
+      const ex = ESSAY_EXAMS[idx];
+
+      renderEssayTabs();
+      drawEssayPie();
+
+      document.getElementById('essayBadge').textContent = `${ex.code} • Câu 4 (1,0 điểm)`;
+      document.getElementById('essayPrompt').textContent = ex.prompt;
+      document.getElementById('essayPartATitle').textContent = ex.partATitle;
+      document.getElementById('essayPartBTitle').textContent = ex.partBTitle;
+
+      const optHTML = `<option value="">-- Chọn đáp án --</option>` + ex.items.map(it => `<option value="${it.name}">${it.name}</option>`).join('');
+      const selMax = document.getElementById('selMax');
+      const selMin = document.getElementById('selMin');
+      selMax.innerHTML = optHTML;
+      selMin.innerHTML = optHTML;
+      selMax.className = 'field-control';
+      selMin.className = 'field-control';
+
+      document.getElementById('lblB1').textContent = `Số HS ${ex.b1Name} (0,25đ):`;
+      document.getElementById('lblB2').textContent = `Số HS ${ex.b2Name} (0,25đ):`;
+      const inpB1 = document.getElementById('inpB1');
+      const inpB2 = document.getElementById('inpB2');
+      inpB1.value = '';
+      inpB2.value = '';
+      inpB1.className = 'field-control';
+      inpB2.className = 'field-control';
+
+      document.getElementById('essayFeedback').className = 'feedback-box';
+      renderEssaySolution(0);
+    }
+
+    function getEssaySolutionLines(ex) {
+      return [
+        `<strong>a)</strong> Đối tượng chiếm tỉ lệ <strong>nhiều nhất</strong>: <strong>${ex.maxAns}</strong> (${ex.items[0].pct}%); <strong>ít nhất</strong>: <strong>${ex.minAns}</strong> (${ex.items[ex.items.length - 1].pct}%).`,
+        `<strong>b1)</strong> Số học sinh nhóm <strong>${ex.b1Name}</strong> là: ${mathSpan(`${ex.N} \\cdot ${ex.b1Pct}\\% = ${ex.N} \\cdot \\dfrac{${ex.b1Pct}}{100} = ${ex.b1Ans}\\text{ (học sinh)}`)}.`,
+        `<strong>b2)</strong> Số học sinh nhóm <strong>${ex.b2Name}</strong> là: ${mathSpan(`${ex.N} \\cdot ${ex.b2Pct}\\% = ${ex.N} \\cdot \\dfrac{${ex.b2Pct}}{100} = ${ex.b2Ans}\\text{ (học sinh)}`)}.`
+      ];
+    }
+
+    function renderEssaySolution(count) {
+      essaySolCount = count;
+      const ex = ESSAY_EXAMS[curEssayIdx];
+      const box = document.getElementById('essaySolBox');
+      const btn = document.getElementById('btnSolEssay');
+      const lines = getEssaySolutionLines(ex);
+
+      if (count <= 0) {
+        box.className = 'sol-box';
+        box.innerHTML = '';
+        btn.textContent = '📖 Xem lời giải chuẩn';
+      } else {
+        box.className = 'sol-box show';
+        box.innerHTML = lines.slice(0, count).map(l => `<div class="sol-step">${l}</div>`).join('');
+        renderMathIn(box);
+        btn.textContent = count >= lines.length ? '🙈 Ẩn lời giải chuẩn' : '📖 Xem lời giải chuẩn';
+      }
+    }
+
+    document.getElementById('btnGradeEssay').addEventListener('click', () => {
+      const ex = ESSAY_EXAMS[curEssayIdx];
+      const selMax = document.getElementById('selMax');
+      const selMin = document.getElementById('selMin');
+      const inpB1 = document.getElementById('inpB1');
+      const inpB2 = document.getElementById('inpB2');
+
+      const okMax = selMax.value === ex.maxAns;
+      const okMin = selMin.value === ex.minAns;
+      const okB1  = inpB1.value.trim() !== '' && Number(inpB1.value.trim()) === ex.b1Ans;
+      const okB2  = inpB2.value.trim() !== '' && Number(inpB2.value.trim()) === ex.b2Ans;
+
+      selMax.className = `field-control ${okMax ? 'inp-ok' : 'inp-err'}`;
+      selMin.className = `field-control ${okMin ? 'inp-ok' : 'inp-err'}`;
+      inpB1.className  = `field-control ${okB1  ? 'inp-ok' : 'inp-err'}`;
+      inpB2.className  = `field-control ${okB2  ? 'inp-ok' : 'inp-err'}`;
+
+      const pts = (okMax ? 0.25 : 0) + (okMin ? 0.25 : 0) + (okB1 ? 0.25 : 0) + (okB2 ? 0.25 : 0);
+      essayScores[curEssayIdx] = pts;
+      renderEssayTabs();
+
+      const fb = document.getElementById('essayFeedback');
+      const ptsStr = pts.toFixed(2).replace('.', ',');
+      if (pts === 1.0) {
+        SoundFX.win();
+        fb.className = 'feedback-box show ok';
+        fb.textContent = `🏆 TUYỆT ĐỐI 1,00 / 1,00 điểm! Bạn đã hoàn thành xuất sắc ${ex.code}!`;
+      } else {
+        SoundFX.err();
+        fb.className = 'feedback-box show err';
+        fb.textContent = `📊 Điểm của bạn ở ${ex.code}: ${ptsStr} / 1,00 điểm. Các ô màu đỏ chưa đúng — hãy kiểm tra lại hoặc xem gợi ý nhé!`;
+      }
+    });
+
+    document.getElementById('btnHintEssay').addEventListener('click', () => {
+      if (essaySolCount < 3) { SoundFX.step(); renderEssaySolution(essaySolCount + 1); }
+    });
+
+    document.getElementById('btnSolEssay').addEventListener('click', () => {
+      SoundFX.click();
+      renderEssaySolution(essaySolCount >= 3 ? 0 : 3);
+    });
+
+    document.getElementById('btnResetEssay').addEventListener('click', () => {
+      SoundFX.click();
+      delete essayScores[curEssayIdx];
+      loadEssay(curEssayIdx);
+    });
+
+    /* ==========================================================================
+       KHỞI TẠO TOÀN BỘ HỌC LIỆU KHI TẢI TRANG
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuizCard();
+      renderLab();
+      loadEssay(0);
+      renderAllMath();
+    });
+  </script>
+</body>
+</html>

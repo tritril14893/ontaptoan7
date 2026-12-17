@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập HK1 Toán 7 – Câu 3: Toán Thực Tế Tính Tiền Giảm Giá &amp; Tăng Giá</title>
+  <!-- KaTeX CDN kèm onload gọi renderAllMath() để nâng cấp công thức tự động -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="window.renderAllMath && window.renderAllMath()"></script>
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU SẮC & THIẾT LẬP CHUNG (XANH DƯƠNG – CAM ẤM – TRẮNG SẠCH)
+       ========================================================================== */
+    :root {
+      --bg1: #eff6ff;
+      --bg2: #fff7ed;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --border: #dbe4f0;
+      --text: #0f172a;
+      --muted: #475569;
+
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --accent-light: #ffedd5;
+
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+
+      --rad-lg: 20px;
+      --rad-md: 14px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1) 0%, #f8fafc 52%, var(--bg2) 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ==========================================================================
+       2. ĐỊNH DẠNG TOÁN HỌC (KATEX + FALLBACK ĐỆ QUY NGOẠI TUYẾN)
+       ========================================================================== */
+    .math {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.25;
+    }
+    .katex { font-size: 1.15em; }
+
+    .m-wrap {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+    .m-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.9em;
+    }
+    .m-num { border-bottom: 1.8px solid currentColor; padding: 0 5px 2px; text-align: center; }
+    .m-den { padding: 2px 5px 0; text-align: center; }
+    .m-wrap sup { font-size: 0.72em; line-height: 0; vertical-align: super; margin-left: 1px; }
+    .m-wrap sub { font-size: 0.72em; line-height: 0; vertical-align: sub; margin-left: 1px; }
+
+    /* ==========================================================================
+       3. HEADER & THANH ĐIỀU HƯỚNG 3 HOẠT ĐỘNG
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; font-size: 20px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-text span {
+      display: block; font-size: 0.76rem; font-weight: 800;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .brand-text h1 { font-size: 1.06rem; font-weight: 900; line-height: 1.2; }
+
+    .main-nav {
+      display: flex;
+      background: var(--soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { color: var(--primary-dark); background: var(--primary-light); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.26);
+    }
+
+    .header-tools { display: flex; gap: 8px; }
+    .tool-btn {
+      border: 2px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      padding: 8px 12px; border-radius: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tool-btn.muted { background: var(--err-bg); border-color: #fca5a5; color: var(--err); }
+
+    /* ==========================================================================
+       4. BỐ CỤC CHUNG, THẺ & NÚT BẤM TIÊU CHUẨN
+       ========================================================================== */
+    .main-wrapper { max-width: 1480px; margin: 0 auto; padding: 18px 20px 32px; }
+    .activity-sec { display: none; animation: fadeIn 0.28s ease; }
+    .activity-sec.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sec-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .sec-title { font-size: 1.48rem; font-weight: 900; }
+    .sec-sub { font-size: 1rem; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--surface); border-radius: var(--rad-lg);
+      border: 1.5px solid var(--border); box-shadow: var(--shadow); padding: 20px;
+    }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 16px;
+      font-family: inherit; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; transition: all 0.18s; user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.24); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-accent { background: linear-gradient(135deg, #f97316, var(--accent)); color: #fff; box-shadow: 0 5px 14px rgba(234, 88, 12, 0.24); }
+    .btn-accent:hover { filter: brightness(1.06); }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-secondary { background: var(--soft); color: var(--text); border: 2px solid var(--border); }
+    .btn-secondary:hover { background: var(--primary-light); border-color: #93c5fd; color: var(--primary-dark); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .pill-stat {
+      background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b;
+      color: #92400e; padding: 8px 18px; border-radius: 999px; font-weight: 900; font-size: 1.04rem;
+    }
+
+    .feedback-box {
+      display: none; border-radius: 14px; padding: 14px 16px;
+      font-size: 1.02rem; font-weight: 700; margin-top: 14px;
+    }
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.ok { background: var(--ok-bg); border: 2px solid #86efac; color: #166534; }
+    .feedback-box.err { background: var(--err-bg); border: 2px solid #fca5a5; color: #991b1b; }
+
+    /* ==========================================================================
+       5. HOẠT ĐỘNG 1: TRẮC NGHIỆM KHỞI ĐỘNG ("SĂN SALE THÔNG THÁI")
+       ========================================================================== */
+    .progress-wrap {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .progress-bar-bg {
+      flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+    .tag-svg-box {
+      background: linear-gradient(135deg, #fff7ed, #eff6ff);
+      border: 2px solid #fed7aa;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tag-svg-box svg { width: 100%; max-width: 280px; height: auto; display: block; }
+
+    .q-title { font-size: 1.28rem; font-weight: 900; color: var(--text); margin-bottom: 16px; line-height: 1.45; }
+    .mcq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mcq-btn {
+      border: 2.5px solid var(--border); background: var(--soft); color: var(--text);
+      border-radius: 14px; padding: 14px 16px; text-align: left;
+      font-family: inherit; font-size: 1.08rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; gap: 10px;
+      transition: all 0.16s;
+    }
+    .mcq-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); transform: translateY(-1px); }
+    .mcq-btn .opt-let {
+      width: 32px; height: 32px; border-radius: 9px; background: #fff; border: 2px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+    }
+    .mcq-btn.opt-ok { border-color: var(--ok); background: var(--ok-bg); color: #166534; }
+    .mcq-btn.opt-ok .opt-let { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .mcq-btn.opt-err { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+    .mcq-btn.opt-err .opt-let { background: var(--err); border-color: var(--err); color: #fff; }
+
+    .quiz-summary {
+      display: none; text-align: center; padding: 30px 16px;
+    }
+    .quiz-summary.show { display: block; animation: fadeIn 0.3s ease; }
+
+    /* ==========================================================================
+       6. HOẠT ĐỘNG 2: QUẦY THU NGÂN TƯƠNG TÁC & CÔNG THỨC
+       ========================================================================== */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .formula-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-left: 6px solid var(--primary); border-radius: 16px;
+      padding: 15px 18px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .formula-card.f-orange { border-left-color: var(--accent); }
+    .formula-card.f-green { border-left-color: var(--ok); }
+    .formula-head { font-size: 1rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; }
+    .f-orange .formula-head { color: var(--accent-dark); }
+    .f-green .formula-head { color: #15803d; }
+    .formula-math { font-size: 1.18rem; font-weight: 800; color: var(--text); }
+
+    .trap-alert {
+      background: linear-gradient(135deg, #fef2f2, #ffedd5);
+      border: 2.5px solid #f97316; border-radius: 16px;
+      padding: 16px 18px; color: #9a3412; font-size: 0.98rem; font-weight: 700;
+    }
+    .trap-alert strong.head { display: block; font-size: 1.04rem; color: #dc2626; margin-bottom: 5px; }
+
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .mode-btn {
+      border: 2px solid var(--border); background: var(--soft); color: var(--muted);
+      font-family: inherit; font-size: 0.9rem; font-weight: 800;
+      padding: 9px 8px; border-radius: 11px; cursor: pointer; transition: all 0.18s;
+    }
+    .mode-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .mode-btn.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+
+    .slider-panel {
+      background: var(--soft); border: 2px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .slider-row { margin-bottom: 12px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.96rem; margin-bottom: 5px; }
+    input[type="range"] {
+      width: 100%; height: 9px; border-radius: 999px;
+      background: #cbd5e1; outline: none; accent-color: var(--accent); cursor: pointer;
+    }
+
+    .receipt-box {
+      background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 16px;
+      padding: 12px; display: flex; justify-content: center;
+    }
+    .receipt-box svg { width: 100%; max-width: 520px; height: auto; display: block; }
+
+    /* ==========================================================================
+       7. HOẠT ĐỘNG 3: LUYỆN TẬP TỰ LUẬN (6 ĐỀ CHUẨN CÂU 3)
+       ========================================================================== */
+    .essay-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 16px; padding: 12px 16px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .essay-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .essay-tab {
+      border: 2px solid var(--border); background: var(--soft); color: var(--muted);
+      font-family: inherit; font-size: 0.94rem; font-weight: 800;
+      padding: 8px 14px; border-radius: 11px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .essay-tab:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .essay-tab.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+    .essay-tab .tick { display: none; font-weight: 900; color: var(--ok); }
+    .essay-tab.done { border-color: var(--ok); }
+    .essay-tab.done .tick { display: inline; }
+    .essay-tab.active.done .tick { color: #fde047; }
+
+    .timer-box {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .timer-disp {
+      background: #0f172a; color: #fde047; padding: 7px 14px;
+      border-radius: 10px; font-weight: 900; font-size: 1.05rem; min-width: 84px; text-align: center;
+    }
+
+    .essay-grid {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .prod-svg-card {
+      background: linear-gradient(135deg, #eff6ff, #fff7ed);
+      border: 2px solid #bfdbfe; border-radius: 16px; padding: 14px; text-align: center;
+    }
+    .prod-svg-card svg { width: 100%; max-width: 270px; height: auto; display: block; margin: 0 auto; }
+
+    .essay-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge-type { background: var(--accent-light); color: var(--accent-dark); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 900; }
+    .badge-pts { background: var(--primary-light); color: var(--primary-dark); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 900; }
+
+    .essay-text { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+
+    .ans-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .money-input-wrap {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--soft); border: 2.5px solid var(--border);
+      border-radius: 12px; padding: 6px 14px;
+    }
+    .money-input-wrap:focus-within { border-color: var(--primary); background: #fff; }
+    .money-input-wrap input {
+      width: 190px; border: none; background: transparent; outline: none;
+      font-family: inherit; font-size: 1.24rem; font-weight: 900; color: var(--text);
+    }
+
+    .sol-box {
+      display: none; margin-top: 14px; background: #f8fafc;
+      border: 2px dashed #94a3b8; border-radius: 14px; padding: 14px 18px;
+    }
+    .sol-box.show { display: block; animation: fadeIn 0.22s ease; }
+    .sol-step {
+      padding: 6px 0; font-size: 1.05rem; font-weight: 600;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sol-step:last-child { border-bottom: none; }
+
+    @media (max-width: 1020px) {
+      .quiz-grid, .pos-layout, .essay-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .main-wrapper { padding: 12px; }
+      .mcq-grid, .mode-tabs { grid-template-columns: 1fr; }
+      .sec-title { font-size: 1.24rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== THANH TIÊU ĐỀ & ĐIỀU HƯỚNG 3 HOẠT ĐỘNG ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">%</div>
+        <div class="brand-text">
+          <span>Ôn tập Học kì I • Toán 7 • Câu 3</span>
+          <h1>Toán Thực Tế Tính Tiền Giảm Giá &amp; Tăng Giá</h1>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng 3 hoạt động">
+        <button class="nav-btn active" data-sec="sec1">1. Trắc nghiệm khởi động</button>
+        <button class="nav-btn" data-sec="sec2">2. Quầy thu ngân &amp; Công thức</button>
+        <button class="nav-btn" data-sec="sec3">3. Luyện tập Tự luận (6 đề)</button>
+      </nav>
+
+      <div class="header-tools">
+        <button id="btnSound" class="tool-btn"><span id="soundIcon">🔊</span> <span id="soundLabel">Âm thanh</span></button>
+        <button id="btnFullscreen" class="tool-btn">⛶ Trình chiếu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+
+    <!-- ====================================================================
+         HOẠT ĐỘNG 1: TRẮC NGHIỆM KHỞI ĐỘNG ("SĂN SALE THÔNG THÁI" – 6 CÂU)
+         ==================================================================== -->
+    <section id="sec1" class="activity-sec active">
+      <div class="sec-banner">
+        <div>
+          <h2 class="sec-title">🏷️ Hoạt động 1: Trắc nghiệm khởi động — "Săn Sale Thông Thái"</h2>
+          <p class="sec-sub">Khởi động nhanh với 6 câu hỏi tính tiền từ cơ bản đến nhận diện bẫy giảm giá liên tiếp.</p>
+        </div>
+        <div class="pill-stat">⭐ Điểm: <span id="qScore">0</span> / 6</div>
+      </div>
+
+      <div class="card">
+        <div id="quizActiveView">
+          <div class="progress-wrap">
+            <span style="font-weight: 900; color: var(--primary-dark);" id="qProgressLbl">Câu 1 / 6</span>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="qProgressFill"></div></div>
+          </div>
+
+          <div class="quiz-grid">
+            <div class="tag-svg-box">
+              <svg id="svgPriceTag" viewBox="0 0 280 260" aria-label="Thẻ giá sản phẩm"></svg>
+            </div>
+
+            <div>
+              <div class="q-title" id="qTitle"></div>
+              <div class="mcq-grid" id="qMcqGrid"></div>
+              <div class="feedback-box" id="qExplain"></div>
+              <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" id="btnNextQuiz" style="display: none;">Câu tiếp theo →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng tổng kết sau câu 6 -->
+        <div class="quiz-summary" id="quizSummaryView">
+          <div style="font-size: 3.6rem; margin-bottom: 6px;" id="qSumIcon">🏆</div>
+          <h3 style="font-size: 1.7rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 8px;" id="qSumTitle"></h3>
+          <p style="font-size: 1.12rem; color: var(--muted); font-weight: 600; margin-bottom: 22px;" id="qSumDesc"></p>
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" id="btnReplayQuiz">🔄 Chơi lại</button>
+            <button class="btn btn-accent" onclick="switchSec('sec2')">Sang Quầy thu ngân →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HOẠT ĐỘNG 2: QUẦY THU NGÂN TƯƠNG TÁC & CHỐT CÔNG THỨC
+         ==================================================================== -->
+    <section id="sec2" class="activity-sec">
+      <div class="sec-banner">
+        <div>
+          <h2 class="sec-title">🧾 Hoạt động 2: Quầy thu ngân tương tác &amp; Chốt công thức</h2>
+          <p class="sec-sub">Ghi nhớ 3 công thức cốt lõi và thử nghiệm tính tiền trực tiếp trên Máy tính hóa đơn siêu thị.</p>
+        </div>
+      </div>
+
+      <div class="pos-layout">
+        <!-- Cột trái: 3 thẻ công thức & Cảnh báo cạm bẫy -->
+        <div>
+          <div class="formula-card">
+            <div class="formula-head">1. Giảm giá a% so với giá niêm yết</div>
+            <div class="formula-math">
+              <span class="math" data-tex="\text{Giá mới} = \text{Giá cũ} \cdot (100\% - a\%)"></span>
+            </div>
+          </div>
+
+          <div class="formula-card f-orange">
+            <div class="formula-head">2. Tăng giá hoặc cộng thuế VAT b%</div>
+            <div class="formula-math">
+              <span class="math" data-tex="\text{Giá mới} = \text{Giá cũ} \cdot (100\% + b\%)"></span>
+            </div>
+          </div>
+
+          <div class="formula-card f-green">
+            <div class="formula-head">3. Giảm giá 2 lần liên tiếp (a% rồi b% trên giá đã giảm)</div>
+            <div class="formula-math">
+              <span class="math" data-tex="\text{Giá cuối} = \text{Giá niêm yết} \cdot (100\% - a\%) \cdot (100\% - b\%)"></span>
+            </div>
+          </div>
+
+          <div class="trap-alert">
+            <strong class="head">⚠️ CẠM BẪY HAY SAI NHẤT TRONG ĐỀ THI:</strong>
+            Giảm <strong>20%</strong> rồi giảm thêm <strong>10% trên giá đã giảm</strong> <strong>KHÔNG PHẢI</strong> giảm 30%!
+            <div style="margin-top: 6px;">
+              Vì <span class="math" data-tex="80\% \cdot 90\% = 72\%"></span>, nên thực tế chỉ giảm <span class="math" data-tex="100\% - 72\% = 28\%"></span>!
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Phòng thí nghiệm MÁY TÍNH HÓA ĐƠN SIÊU THỊ -->
+        <div class="card">
+          <h3 style="font-size: 1.18rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 12px;">
+            🖥️ Phòng thí nghiệm: "MÁY TÍNH HÓA ĐƠN SIÊU THỊ"
+          </h3>
+
+          <div class="mode-tabs" id="posModeTabs">
+            <button class="mode-btn active" data-mode="disc1">Giảm giá 1 lần</button>
+            <button class="mode-btn" data-mode="vat">Tăng giá (VAT)</button>
+            <button class="mode-btn" data-mode="disc2">Giảm 2 lần liên tiếp</button>
+          </div>
+
+          <div class="slider-panel">
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>💰 Giá niêm yết ban đầu:</span>
+                <span id="posPriceLbl" style="color: var(--primary);">1.000.000 đ</span>
+              </div>
+              <input type="range" id="slPosPrice" min="100000" max="2000000" step="100000" value="1000000" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span id="posP1Title">🏷️ Mức giảm lần 1 (%):</span>
+                <span id="posP1Lbl" style="color: var(--accent);">20%</span>
+              </div>
+              <input type="range" id="slPosP1" min="5" max="50" step="5" value="20" />
+            </div>
+
+            <div class="slider-row" id="posP2Row" style="display: none;">
+              <div class="slider-head">
+                <span>💳 Giảm thêm lần 2 trên giá đã giảm (%):</span>
+                <span id="posP2Lbl" style="color: var(--ok);">10%</span>
+              </div>
+              <input type="range" id="slPosP2" min="5" max="30" step="5" value="10" />
+            </div>
+          </div>
+
+          <div class="receipt-box">
+            <svg id="svgReceipt" viewBox="0 0 480 295" aria-label="Tờ hóa đơn tính tiền siêu thị"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HOẠT ĐỘNG 3: LUYỆN TẬP TỰ LUẬN (6 ĐỀ BÀI THỰC TẾ CHUẨN CÂU 3)
+         ==================================================================== -->
+    <section id="sec3" class="activity-sec">
+      <div class="sec-banner">
+        <div>
+          <h2 class="sec-title">📝 Hoạt động 3: Luyện tập Tự luận — Bộ 6 đề bài thực tế chuẩn Câu 3</h2>
+          <p class="sec-sub">Nhập đáp số bằng số để kiểm tra tức thì, hoặc bấm Gợi ý từng bước để đối chiếu cách trình bày Toán 7.</p>
+        </div>
+      </div>
+
+      <!-- Thanh chọn 6 bài + Tiến độ + Đồng hồ -->
+      <div class="essay-topbar">
+        <div class="essay-tabs" id="essayTabs"></div>
+
+        <div class="timer-box">
+          <div class="pill-stat" style="padding: 6px 14px; font-size: 0.96rem;">✅ Tiến độ: <span id="essayDoneCnt">0</span> / 6 bài</div>
+          <div class="timer-disp" id="timerDisp">00:00</div>
+          <button class="btn btn-secondary" id="btnTimerToggle" style="padding: 7px 11px; font-size: 0.88rem;">▶ Bắt đầu</button>
+          <button class="btn btn-secondary" id="btnTimerReset" style="padding: 7px 11px; font-size: 0.88rem;">↺ 00:00</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="essay-grid">
+          <!-- Minh họa SVG sản phẩm + nhãn giá -->
+          <div class="prod-svg-card">
+            <svg id="svgProduct" viewBox="0 0 280 260" aria-label="Minh họa sản phẩm"></svg>
+          </div>
+
+          <!-- Nội dung đề bài & khu vực trả lời -->
+          <div>
+            <div class="essay-badges">
+              <span class="badge-type" id="essayTypeBadge"></span>
+              <span class="badge-pts">Thang điểm: 0,5 điểm</span>
+            </div>
+
+            <div class="essay-text" id="essayText"></div>
+
+            <div class="ans-row">
+              <div class="money-input-wrap">
+                <label for="essayInput" style="font-weight: 900; color: var(--primary-dark);">Đáp số:</label>
+                <input type="text" id="essayInput" placeholder="VD: 720.000" autocomplete="off" />
+                <span style="font-weight: 800; color: var(--muted);">đồng</span>
+              </div>
+              <button class="btn btn-primary" id="btnCheckEssay">✔ Kiểm tra đáp số</button>
+              <button class="btn btn-accent" id="btnHintEssay">💡 Gợi ý từng bước</button>
+              <button class="btn btn-secondary" id="btnToggleSol">📖 Hiện lời giải chuẩn</button>
+            </div>
+
+            <div class="feedback-box" id="essayFeedback"></div>
+            <div class="sol-box" id="essaySolBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. HỆ THỐNG HIỂN THỊ CÔNG THỨC TOÁN 2 LỚP (KATEX + PARSER ĐỆ QUY)
+       ========================================================================== */
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function mathSpan(tex) {
+      return `<span class="math" data-tex="${escapeAttr(tex)}"></span>`;
+    }
+
+    function extractBraced(src, openIdx) {
+      if (src[openIdx] !== '{') return null;
+      let depth = 0;
+      for (let i = openIdx; i < src.length; i++) {
+        if (src[i] === '\\') { i++; continue; }
+        if (src[i] === '{') depth++;
+        else if (src[i] === '}') {
+          depth--;
+          if (depth === 0) return { content: src.slice(openIdx + 1, i), end: i + 1 };
+        }
+      }
+      return null;
+    }
+
+    function parseLatexInner(src) {
+      let out = '', i = 0;
+      while (i < src.length) {
+        if (src.startsWith('\\dfrac', i) || src.startsWith('\\frac', i)) {
+          const len = src.startsWith('\\dfrac', i) ? 6 : 5;
+          let p = i + len;
+          while (p < src.length && src[p] === ' ') p++;
+          const num = extractBraced(src, p);
+          if (num) {
+            let q = num.end;
+            while (q < src.length && src[q] === ' ') q++;
+            const den = extractBraced(src, q);
+            if (den) {
+              out += `<span class="m-frac"><span class="m-num">${parseLatexInner(num.content)}</span><span class="m-den">${parseLatexInner(den.content)}</span></span>`;
+              i = den.end; continue;
+            }
+          }
+        }
+        if (src.startsWith('\\text', i)) {
+          let p = i + 5;
+          while (p < src.length && src[p] === ' ') p++;
+          const txt = extractBraced(src, p);
+          if (txt) {
+            out += `<span style="font-family:var(--font);font-weight:700;">${txt.content}</span>`;
+            i = txt.end; continue;
+          }
+        }
+        if (src.startsWith('\\left(', i))  { out += '('; i += 6; continue; }
+        if (src.startsWith('\\right)', i)) { out += ')'; i += 7; continue; }
+        if (src[i] === '^') {
+          if (src[i + 1] === '{') {
+            const e = extractBraced(src, i + 1);
+            if (e) { out += `<sup>${parseLatexInner(e.content)}</sup>`; i = e.end; continue; }
+          } else if (i + 1 < src.length) {
+            out += `<sup>${src[i + 1]}</sup>`; i += 2; continue;
+          }
+        }
+        if (src[i] === '\\') {
+          const m = src.slice(i).match(/^\\([a-zA-Z]+|%|,|;)/);
+          if (m) {
+            const map = {
+              cdot: ' · ', times: ' × ', '%': '%',
+              Rightarrow: ' ⇒ ', Leftrightarrow: ' ⇔ ',
+              quad: '&nbsp;&nbsp;', ',': '&thinsp;', ';': '&nbsp;'
+            };
+            out += map[m[1]] !== undefined ? map[m[1]] : '';
+            i += m[0].length; continue;
+          }
+        }
+        if (src[i] === '{') {
+          const blk = extractBraced(src, i);
+          if (blk) { out += parseLatexInner(blk.content); i = blk.end; continue; }
+        }
+        const ch = src[i];
+        out += ch === '-' ? '−' : ch;
+        i++;
+      }
+      return out;
+    }
+
+    function latexToHtml(tex) {
+      return `<span class="m-wrap">${parseLatexInner(tex)}</span>`;
+    }
+
+    function renderMathIn(rootEl) {
+      if (!rootEl) return;
+      const hasKatex = Boolean(window.katex && typeof window.katex.renderToString === 'function');
+      rootEl.querySelectorAll('.math[data-tex]').forEach(el => {
+        const tex = el.getAttribute('data-tex') || '';
+        if (hasKatex) {
+          try { el.innerHTML = window.katex.renderToString(tex, { throwOnError: false }); return; } catch (_) {}
+        }
+        el.innerHTML = latexToHtml(tex);
+      });
+    }
+
+    function renderAllMath() { renderMathIn(document); }
+    window.renderAllMath = renderAllMath;
+
+    function fmtVND(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    /* ==========================================================================
+       2. ÂM THANH PHẢN HỒI WEB AUDIO API
+       ========================================================================== */
+    const SoundFX = {
+      ctx: null, enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f, dur, type = 'sine', vol = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init(); if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + dur + 0.02);
+        } catch (_) {}
+      },
+      click() { this.tone(540, 0.055, 'triangle', 0.08); },
+      ok()    { this.tone(523, 0.1, 'sine', 0.13, 0); this.tone(659, 0.1, 'sine', 0.13, 0.08); this.tone(784, 0.18, 'sine', 0.14, 0.15); },
+      err()   { this.tone(240, 0.12, 'sawtooth', 0.09, 0); this.tone(185, 0.16, 'sawtooth', 0.09, 0.1); },
+      win()   { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.14, i * 0.09)); }
+    };
+
+    const btnSound = document.getElementById('btnSound');
+    btnSound.addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('soundIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = SoundFX.enabled ? 'Âm thanh' : 'Đã tắt';
+      btnSound.classList.toggle('muted', !SoundFX.enabled);
+      if (SoundFX.enabled) SoundFX.click();
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      SoundFX.click();
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    /* ==========================================================================
+       3. ĐIỀU HƯỚNG 3 HOẠT ĐỘNG
+       ========================================================================== */
+    function switchSec(secId) {
+      SoundFX.click();
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === secId));
+      document.querySelectorAll('.activity-sec').forEach(s => s.classList.toggle('active', s.id === secId));
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchSec(b.dataset.sec)));
+
+    /* ==========================================================================
+       4. HOẠT ĐỘNG 1: TRẮC NGHIỆM KHỞI ĐỘNG (6 CÂU + SVG THẺ GIÁ)
+       ========================================================================== */
+    const QUIZ_DATA = [
+      {
+        tagMain: '10.000đ', tagBadge: 'SALE −20%', tagItem: '📓 Quyển vở', tagCol: '#ea580c',
+        q: 'Câu 1: Một quyển vở giá 10.000 đồng được giảm giá 20%. Số tiền được giảm là bao nhiêu?',
+        opts: ['1.000đ', '2.000đ', '8.000đ', '200đ'], ans: 1,
+        exp: () => `Số tiền được giảm là: ${mathSpan('10\\,000 \\cdot 20\\% = 10\\,000 \\cdot \\dfrac{20}{100} = 2\\,000\\text{ đ}')}.`
+      },
+      {
+        tagMain: '200.000đ', tagBadge: 'GIẢM 10%', tagItem: '👕 Chiếc áo', tagCol: '#2563eb',
+        q: 'Câu 2: Một chiếc áo giá 200.000 đồng được giảm giá 10%. Giá bán sau khi giảm bằng bao nhiêu phần trăm giá niêm yết?',
+        opts: ['10%', '80%', '90%', '110%'], ans: 2,
+        exp: () => `Giá bán sau khi giảm chiếm: ${mathSpan('100\\% - 10\\% = 90\\%')} giá niêm yết.`
+      },
+      {
+        tagMain: '300.000đ', tagBadge: 'SALE −20%', tagItem: '🎒 Ba lô', tagCol: '#ea580c',
+        q: 'Câu 3: Một chiếc ba lô giá 300.000 đồng được giảm giá 20%. Số tiền khách hàng phải trả là:',
+        opts: ['60.000đ', '240.000đ', '280.000đ', '360.000đ'], ans: 1,
+        exp: () => `Số tiền phải trả: ${mathSpan('300\\,000 \\cdot (100\\% - 20\\%) = 300\\,000 \\cdot 80\\% = 240\\,000\\text{ đ}')}.`
+      },
+      {
+        tagMain: '500.000đ', tagBadge: '+10% VAT', tagItem: '🌀 Quạt máy', tagCol: '#7c3aed',
+        q: 'Câu 4: Một chiếc quạt máy có giá chưa thuế là 500.000 đồng, khi mua phải trả thêm 10% thuế VAT. Tổng số tiền phải trả là:',
+        opts: ['450.000đ', '510.000đ', '550.000đ', '600.000đ'], ans: 2,
+        exp: () => `Tổng tiền gồm VAT: ${mathSpan('500\\,000 \\cdot (100\\% + 10\\%) = 500\\,000 \\cdot 110\\% = 550\\,000\\text{ đ}')}.`
+      },
+      {
+        tagMain: '−15% rồi −10%', tagBadge: 'VIP CARD', tagItem: '💳 Giảm 2 lần', tagCol: '#16a34a',
+        q: 'Câu 5: Một món hàng đang giảm 15%, sau đó khách có thẻ thành viên được giảm thêm 10% trên giá đã giảm. Tỉ lệ tiền phải trả so với giá niêm yết là:',
+        opts: ['75%', '85% · 90% = 76,5%', '70%', '25%'], ans: 1,
+        exp: () => `Tỉ lệ phải trả là: ${mathSpan('(100\\% - 15\\%) \\cdot (100\\% - 10\\%) = 85\\% \\cdot 90\\% = 76{,}5\\%')}.`
+      },
+      {
+        tagMain: '100.000đ', tagBadge: '+10% → −10%', tagItem: '⚠️ Cạm bẫy', tagCol: '#dc2626',
+        q: 'Câu 6: Một món hàng giá 100.000 đồng, hôm nay tăng giá 10%, ngày mai giảm giá 10% so với giá mới. Giá cuối cùng là:',
+        opts: ['100.000đ', '99.000đ', '101.000đ', '90.000đ'], ans: 1,
+        exp: () => `Giá cuối: ${mathSpan('100\\,000 \\cdot 110\\% \\cdot 90\\% = 110\\,000 \\cdot 90\\% = 99\\,000\\text{ đ}')} (giảm mất 1.000đ!).`
+      }
+    ];
+
+    let qIdx = 0, qScore = 0, qAnswered = false;
+
+    function drawPriceTagSVG(item) {
+      document.getElementById('svgPriceTag').innerHTML = `
+        <path d="M 140 16 C 140 42, 140 46, 140 52" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+        <path d="M 65 76 L 140 36 L 215 76 L 215 236 C 215 244, 208 250, 200 250 L 80 250 C 72 250, 65 244, 65 236 Z"
+              fill="#ffffff" stroke="${item.tagCol}" stroke-width="4.5" stroke-linejoin="round" />
+        <circle cx="140" cy="64" r="9" fill="#eff6ff" stroke="${item.tagCol}" stroke-width="3.5" />
+        <rect x="82" y="92" width="116" height="32" rx="16" fill="${item.tagCol}" />
+        <text x="140" y="114" text-anchor="middle" font-size="15" font-weight="900" fill="#ffffff">${item.tagBadge}</text>
+        <text x="140" y="158" text-anchor="middle" font-size="21" font-weight="900" fill="#0f172a">${item.tagMain}</text>
+        <line x1="86" y1="180" x2="194" y2="180" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="6 4" />
+        <text x="140" y="218" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">${item.tagItem}</text>
+      `;
+    }
+
+    function renderQuizCard() {
+      qAnswered = false;
+      const item = QUIZ_DATA[qIdx];
+      document.getElementById('qProgressLbl').textContent = `Câu ${qIdx + 1} / ${QUIZ_DATA.length}`;
+      document.getElementById('qProgressFill').style.width = `${(qIdx / QUIZ_DATA.length) * 100}%`;
+      drawPriceTagSVG(item);
+      document.getElementById('qTitle').textContent = item.q;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('qMcqGrid').innerHTML = item.opts.map((o, i) => `
+        <button class="mcq-btn" onclick="pickQuizOpt(${i}, this)">
+          <span class="opt-let">${letters[i]}</span>
+          <span>${o}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('qExplain').className = 'feedback-box';
+      document.getElementById('btnNextQuiz').style.display = 'none';
+    }
+
+    function pickQuizOpt(i, btn) {
+      if (qAnswered) return;
+      qAnswered = true;
+      const item = QUIZ_DATA[qIdx];
+      document.querySelectorAll('#qMcqGrid .mcq-btn').forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.ans) b.classList.add('opt-ok');
+      });
+
+      const exp = document.getElementById('qExplain');
+      if (i === item.ans) {
+        qScore++;
+        document.getElementById('qScore').textContent = qScore;
+        SoundFX.ok();
+        exp.className = 'feedback-box show ok';
+        exp.innerHTML = `✅ <strong>Chính xác!</strong> ${item.exp()}`;
+      } else {
+        btn.classList.add('opt-err');
+        SoundFX.err();
+        exp.className = 'feedback-box show err';
+        exp.innerHTML = `❌ <strong>Chưa đúng!</strong> ${item.exp()}`;
+      }
+      renderMathIn(exp);
+      document.getElementById('qProgressFill').style.width = `${((qIdx + 1) / QUIZ_DATA.length) * 100}%`;
+
+      const nb = document.getElementById('btnNextQuiz');
+      nb.textContent = qIdx === QUIZ_DATA.length - 1 ? '🏁 Xem tổng kết' : 'Câu tiếp theo →';
+      nb.style.display = 'inline-flex';
+    }
+
+    document.getElementById('btnNextQuiz').addEventListener('click', () => {
+      SoundFX.click();
+      if (qIdx < QUIZ_DATA.length - 1) { qIdx++; renderQuizCard(); }
+      else {
+        document.getElementById('quizActiveView').style.display = 'none';
+        document.getElementById('quizSummaryView').classList.add('show');
+        SoundFX.win();
+        document.getElementById('qSumIcon').textContent = qScore >= 5 ? '🏆' : '⭐';
+        document.getElementById('qSumTitle').textContent = `Bạn đã trả lời đúng ${qScore} / 6 câu!`;
+        document.getElementById('qSumDesc').textContent = qScore === 6
+          ? 'Xuất sắc! Bạn đã nắm rất vững nguyên tắc tính giảm giá, tăng giá và tránh được mọi cạm bẫy!'
+          : 'Khởi động rất tốt! Hãy sang Quầy thu ngân để chốt chắc 3 công thức vàng nhé.';
+      }
+    });
+
+    document.getElementById('btnReplayQuiz').addEventListener('click', () => {
+      SoundFX.click();
+      qIdx = 0; qScore = 0;
+      document.getElementById('qScore').textContent = 0;
+      document.getElementById('quizSummaryView').classList.remove('show');
+      document.getElementById('quizActiveView').style.display = 'block';
+      renderQuizCard();
+    });
+
+    /* ==========================================================================
+       5. HOẠT ĐỘNG 2: QUẦY THU NGÂN TƯƠNG TÁC (SVG TỜ HÓA ĐƠN THỜI GIAN THỰC)
+       ========================================================================== */
+    let posMode = 'disc1';
+
+    function renderPOS() {
+      const price = Number(document.getElementById('slPosPrice').value);
+      const p1 = Number(document.getElementById('slPosP1').value);
+      const p2 = Number(document.getElementById('slPosP2').value);
+
+      document.getElementById('posPriceLbl').textContent = `${fmtVND(price)} đ`;
+      document.getElementById('posP1Lbl').textContent = `${p1}%`;
+      document.getElementById('posP2Lbl').textContent = `${p2}%`;
+
+      let step1Label = '', step1Val = 0, finalVal = 0, diffLabel = '', diffVal = 0, diffCol = '#16a34a', line2HTML = '';
+
+      if (posMode === 'disc1') {
+        finalVal = price * (100 - p1) / 100;
+        diffVal = price - finalVal;
+        step1Label = `Giảm giá ${p1}% (còn ${100 - p1}%):`;
+        step1Val = finalVal;
+        diffLabel = `Tiết kiệm được: ${fmtVND(diffVal)} đ`;
+        diffCol = '#16a34a';
+      } else if (posMode === 'vat') {
+        finalVal = price * (100 + p1) / 100;
+        diffVal = finalVal - price;
+        step1Label = `Cộng thuế VAT ${p1}% (${100 + p1}%):`;
+        step1Val = finalVal;
+        diffLabel = `Tiền thuế phát sinh: +${fmtVND(diffVal)} đ`;
+        diffCol = '#dc2626';
+      } else {
+        step1Val = price * (100 - p1) / 100;
+        finalVal = step1Val * (100 - p2) / 100;
+        diffVal = price - finalVal;
+        const realPct = (100 - ((100 - p1) * (100 - p2)) / 100).toFixed(1).replace('.', ',');
+        step1Label = `Sau giảm lần 1 (${p1}%):`;
+        line2HTML = `
+          <text x="52" y="168" font-size="15" font-weight="700" fill="#475569">Giảm thêm lần 2 (${p2}% giá mới):</text>
+          <text x="428" y="168" text-anchor="end" font-size="16" font-weight="900" fill="#ea580c">${fmtVND(finalVal)} đ</text>
+        `;
+        diffLabel = `Tiết kiệm ${fmtVND(diffVal)} đ (thực giảm ${realPct}%)`;
+        diffCol = '#16a34a';
+      }
+
+      document.getElementById('svgReceipt').innerHTML = `
+        <rect x="24" y="10" width="432" height="275" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5" />
+        <rect x="24" y="10" width="432" height="48" rx="14" fill="#0f172a" />
+        <text x="240" y="40" text-anchor="middle" font-size="18" font-weight="900" fill="#fde047">🧾 HÓA ĐƠN THANH TOÁN SIÊU THỊ</text>
+
+        <text x="52" y="92" font-size="15" font-weight="700" fill="#475569">Giá niêm yết ban đầu:</text>
+        <text x="428" y="92" text-anchor="end" font-size="17" font-weight="900" fill="#0f172a">${fmtVND(price)} đ</text>
+
+        <text x="52" y="130" font-size="15" font-weight="700" fill="#475569">${step1Label}</text>
+        <text x="428" y="130" text-anchor="end" font-size="17" font-weight="900" fill="#2563eb">${fmtVND(step1Val)} đ</text>
+
+        ${line2HTML}
+
+        <line x1="48" y1="190" x2="432" y2="190" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" />
+
+        <text x="52" y="226" font-size="17" font-weight="900" fill="#0f172a">TỔNG THANH TOÁN:</text>
+        <text x="428" y="228" text-anchor="end" font-size="24" font-weight="900" fill="#dc2626">${fmtVND(finalVal)} đ</text>
+
+        <rect x="48" y="244" width="384" height="30" rx="8" fill="${diffCol === '#16a34a' ? '#dcfce7' : '#fee2e2'}" />
+        <text x="240" y="264" text-anchor="middle" font-size="14.5" font-weight="800" fill="${diffCol}">${diffLabel}</text>
+      `;
+    }
+
+    document.querySelectorAll('#posModeTabs .mode-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        SoundFX.click();
+        posMode = b.dataset.mode;
+        document.querySelectorAll('#posModeTabs .mode-btn').forEach(x => x.classList.toggle('active', x === b));
+        document.getElementById('posP1Title').textContent = posMode === 'vat' ? '📈 Mức tăng giá / Thuế VAT (%):' : '🏷️ Mức giảm lần 1 (%):';
+        document.getElementById('posP2Row').style.display = posMode === 'disc2' ? 'block' : 'none';
+        renderPOS();
+      });
+    });
+
+    ['slPosPrice', 'slPosP1', 'slPosP2'].forEach(id => document.getElementById(id).addEventListener('input', renderPOS));
+
+    /* ==========================================================================
+       6. HOẠT ĐỘNG 3: LUYỆN TẬP TỰ LUẬN (6 ĐỀ BÀI THỰC TẾ CHUẨN CÂU 3)
+       ========================================================================== */
+    const ESSAY_LIST = [
+      {
+        title: 'Bài 1', type: 'Giảm 2 lần – Mua nhiều món (Đề 01)', icon: '🧥👖', badge: '−20% → −10%', priceTag: '600k + 400k',
+        text: 'Nhân dịp cuối năm, một cửa hàng thời trang giảm giá 20% cho tất cả các mặt hàng. Đặc biệt, khách hàng có thẻ thành viên sẽ được giảm thêm 10% trên giá đã giảm. Bác Lan có thẻ thành viên và mua một chiếc áo khoác giá niêm yết 600.000 đồng cùng một chiếc quần tây giá niêm yết 400.000 đồng. Hỏi bác Lan phải trả tất cả bao nhiêu tiền?',
+        ans: 720000,
+        steps: [
+          () => `<strong>Bước 1:</strong> Tổng giá niêm yết của hai món đồ là: ${mathSpan('600\\,000 + 400\\,000 = 1\\,000\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Bước 2:</strong> Số tiền sau khi giảm giá 20% là: ${mathSpan('1\\,000\\,000 \\cdot (100\\% - 20\\%) = 800\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Kết luận:</strong> Số tiền bác Lan phải trả sau khi giảm thêm 10% là: ${mathSpan('800\\,000 \\cdot (100\\% - 10\\%) = 720\\,000\\text{ (đồng)}')}.`
+        ]
+      },
+      {
+        title: 'Bài 2', type: 'Giảm 2 lần – Điện máy (Đề 02)', icon: '📺', badge: '−15% → −5%', priceTag: '12.000.000đ',
+        text: 'Một cửa hàng điện máy niêm yết giá một chiếc tivi là 12.000.000 đồng. Nhân dịp khuyến mãi, cửa hàng giảm giá 15% cho tất cả khách hàng. Nếu thanh toán qua ví điện tử sẽ được giảm thêm 5% trên giá đã giảm. Hỏi cô Hoa mua chiếc tivi đó và thanh toán qua ví điện tử thì phải trả bao nhiêu tiền?',
+        ans: 9690000,
+        steps: [
+          () => `<strong>Bước 1:</strong> Giá chiếc tivi sau khi giảm giá 15% là: ${mathSpan('12\\,000\\,000 \\cdot (100\\% - 15\\%) = 10\\,200\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Bước 2:</strong> Giá phải trả sau khi giảm thêm 5% qua ví điện tử là: ${mathSpan('10\\,200\\,000 \\cdot (100\\% - 5\\%) = 9\\,690\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Kết luận:</strong> Vậy cô Hoa phải trả <strong>9.690.000 đồng</strong>.`
+        ]
+      },
+      {
+        title: 'Bài 3', type: 'Tăng giá – Thuế VAT', icon: '🚲', badge: '+10% VAT', priceTag: '4.500.000đ',
+        text: 'Một chiếc xe đạp thể thao có giá bán chưa tính thuế là 4.500.000 đồng. Khi mua hàng, khách hàng phải trả thêm 10% thuế giá trị gia tăng (VAT). Hỏi bạn Hùng mua chiếc xe đạp đó phải trả tổng cộng bao nhiêu tiền?',
+        ans: 4950000,
+        steps: [
+          () => `<strong>Bước 1:</strong> Tiền thuế VAT 10% phải trả thêm là: ${mathSpan('4\\,500\\,000 \\cdot 10\\% = 450\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Bước 2:</strong> Tổng số tiền bạn Hùng phải trả là: ${mathSpan('4\\,500\\,000 + 450\\,000 = 4\\,950\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Kết luận:</strong> (Hoặc tính gộp: ${mathSpan('4\\,500\\,000 \\cdot 110\\% = 4\\,950\\,000\\text{ đồng}')}).`
+        ]
+      },
+      {
+        title: 'Bài 4', type: 'Kết hợp Giảm giá & Tăng giá VAT', icon: '🧺', badge: '−25% → +10% VAT', priceTag: '8.000.000đ',
+        text: 'Một chiếc máy giặt có giá niêm yết là 8.000.000 đồng. Siêu thị đang có chương trình giảm giá 25% nhân dịp lễ. Tuy nhiên, khi xuất hóa đơn, khách hàng phải trả thêm 10% thuế VAT tính trên giá đã giảm. Hỏi cô Mai phải trả bao nhiêu tiền để mua chiếc máy giặt đó?',
+        ans: 6600000,
+        steps: [
+          () => `<strong>Bước 1:</strong> Giá máy giặt sau khi giảm 25% là: ${mathSpan('8\\,000\\,000 \\cdot (100\\% - 25\\%) = 6\\,000\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Bước 2:</strong> Tổng tiền phải trả sau khi cộng 10% thuế VAT là: ${mathSpan('6\\,000\\,000 \\cdot (100\\% + 10\\%) = 6\\,600\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Kết luận:</strong> Vậy cô Mai phải trả <strong>6.600.000 đồng</strong>.`
+        ]
+      },
+      {
+        title: 'Bài 5', type: 'Tăng giá rồi Giảm giá', icon: '👟', badge: '+10% → −10%', priceTag: '1.000.000đ',
+        text: 'Một đôi giày chạy bộ có giá ban đầu là 1.000.000 đồng. Vào dịp lễ, cửa hàng tăng giá bán thêm 10%. Sau dịp lễ, cửa hàng lại giảm giá 10% so với giá mới. Hỏi giá cuối cùng của đôi giày là bao nhiêu tiền?',
+        ans: 990000,
+        steps: [
+          () => `<strong>Bước 1:</strong> Giá đôi giày sau khi tăng thêm 10% là: ${mathSpan('1\\,000\\,000 \\cdot (100\\% + 10\\%) = 1\\,100\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Bước 2:</strong> Giá cuối cùng sau khi giảm 10% so với giá mới là: ${mathSpan('1\\,100\\,000 \\cdot (100\\% - 10\\%) = 990\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Kết luận:</strong> Giá cuối cùng là <strong>990.000 đồng</strong> (rẻ hơn giá ban đầu 10.000 đồng).`
+        ]
+      },
+      {
+        title: 'Bài 6', type: 'Bài toán ngược – Tìm giá niêm yết', icon: '📚', badge: 'Trả 360.000đ', priceTag: 'Giá bìa = ?',
+        text: 'Một nhà sách giảm giá 20% cho một bộ sách tham khảo. Bạn Nam có phiếu ưu đãi nên được giảm thêm 10% trên giá đã giảm, vì vậy bạn Nam chỉ phải trả 360.000 đồng. Hỏi giá bìa ban đầu của bộ sách là bao nhiêu tiền?',
+        ans: 500000,
+        steps: [
+          () => `<strong>Bước 1:</strong> Giá bộ sách trước khi giảm thêm 10% là: ${mathSpan('360\\,000 : (100\\% - 10\\%) = 360\\,000 : 90\\% = 400\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Bước 2:</strong> Giá bìa ban đầu trước khi giảm 20% là: ${mathSpan('400\\,000 : (100\\% - 20\\%) = 400\\,000 : 80\\% = 500\\,000\\text{ (đồng)}')}.`,
+          () => `<strong>Kết luận:</strong> Vậy giá bìa ban đầu của bộ sách là <strong>500.000 đồng</strong>.`
+        ]
+      }
+    ];
+
+    let curEssay = 0;
+    const essaySolved = new Set();
+    let essayStepShown = 0;
+
+    // Đồng hồ bấm giờ
+    let tSec = 0, tRun = false, tId = null;
+    function updateTimerDisp() {
+      const m = String(Math.floor(tSec / 60)).padStart(2, '0');
+      const s = String(tSec % 60).padStart(2, '0');
+      document.getElementById('timerDisp').textContent = `${m}:${s}`;
+    }
+    document.getElementById('btnTimerToggle').addEventListener('click', () => {
+      SoundFX.click();
+      tRun = !tRun;
+      document.getElementById('btnTimerToggle').textContent = tRun ? '⏸ Tạm dừng' : '▶ Bắt đầu';
+      if (tRun) tId = setInterval(() => { tSec++; updateTimerDisp(); }, 1000);
+      else { clearInterval(tId); tId = null; }
+    });
+    document.getElementById('btnTimerReset').addEventListener('click', () => {
+      SoundFX.click();
+      tRun = false; clearInterval(tId); tId = null; tSec = 0;
+      document.getElementById('btnTimerToggle').textContent = '▶ Bắt đầu';
+      updateTimerDisp();
+    });
+
+    function renderEssayTabs() {
+      document.getElementById('essayTabs').innerHTML = ESSAY_LIST.map((e, i) => `
+        <button class="essay-tab ${i === curEssay ? 'active' : ''} ${essaySolved.has(i) ? 'done' : ''}" onclick="loadEssay(${i})">
+          <span class="tick">✓</span> ${e.title}
+        </button>
+      `).join('');
+      document.getElementById('essayDoneCnt').textContent = essaySolved.size;
+    }
+
+    function drawProductSVG(e) {
+      document.getElementById('svgProduct').innerHTML = `
+        <rect x="20" y="16" width="240" height="228" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="3" />
+        <rect x="52" y="30" width="176" height="32" rx="16" fill="#ea580c" />
+        <text x="140" y="51" text-anchor="middle" font-size="14.5" font-weight="900" fill="#ffffff">${e.badge}</text>
+        <text x="140" y="142" text-anchor="middle" font-size="68">${e.icon}</text>
+        <rect x="46" y="182" width="188" height="40" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+        <text x="140" y="208" text-anchor="middle" font-size="18" font-weight="900" fill="#1d4ed8">${e.priceTag}</text>
+      `;
+    }
+
+    function loadEssay(idx) {
+      curEssay = idx;
+      essayStepShown = 0;
+      const e = ESSAY_LIST[idx];
+      renderEssayTabs();
+      drawProductSVG(e);
+      document.getElementById('essayTypeBadge').textContent = e.type;
+      document.getElementById('essayText').textContent = e.text;
+      document.getElementById('essayInput').value = essaySolved.has(idx) ? fmtVND(e.ans) : '';
+      document.getElementById('essayFeedback').className = 'feedback-box';
+      renderEssaySolution(0);
+    }
+
+    function renderEssaySolution(count) {
+      essayStepShown = count;
+      const e = ESSAY_LIST[curEssay];
+      const box = document.getElementById('essaySolBox');
+      const btnAll = document.getElementById('btnToggleSol');
+
+      if (count <= 0) {
+        box.className = 'sol-box';
+        box.innerHTML = '';
+        btnAll.textContent = '📖 Hiện lời giải chuẩn';
+      } else {
+        box.className = 'sol-box show';
+        box.innerHTML = e.steps.slice(0, count).map(fn => `<div class="sol-step">${fn()}</div>`).join('');
+        renderMathIn(box);
+        btnAll.textContent = count >= e.steps.length ? '🙈 Ẩn lời giải chuẩn' : '📖 Hiện lời giải chuẩn';
+      }
+    }
+
+    function checkEssayAnswer() {
+      const e = ESSAY_LIST[curEssay];
+      const raw = document.getElementById('essayInput').value;
+      const cleaned = raw.toLowerCase().replace(/đồng|vnd|đ|\s|\.|,/g, '');
+      const fb = document.getElementById('essayFeedback');
+
+      if (cleaned === '' || isNaN(Number(cleaned))) {
+        SoundFX.err();
+        fb.className = 'feedback-box show err';
+        fb.textContent = '⚠️ Hãy nhập số tiền đáp số (VD: 720000 hoặc 720.000) trước khi kiểm tra nhé!';
+        return;
+      }
+
+      if (Number(cleaned) === e.ans) {
+        essaySolved.add(curEssay);
+        renderEssayTabs();
+        SoundFX.win();
+        fb.className = 'feedback-box show ok';
+        fb.textContent = `🎉 Chính xác tuyệt đối! Đáp số là ${fmtVND(e.ans)} đồng.`;
+      } else {
+        SoundFX.err();
+        fb.className = 'feedback-box show err';
+        fb.textContent = '❌ Chưa chính xác! Bạn hãy bấm "Gợi ý từng bước" để kiểm tra lại phép tính nhé.';
+      }
+    }
+
+    document.getElementById('btnCheckEssay').addEventListener('click', checkEssayAnswer);
+    document.getElementById('essayInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkEssayAnswer(); });
+    document.getElementById('btnHintEssay').addEventListener('click', () => {
+      const e = ESSAY_LIST[curEssay];
+      if (essayStepShown < e.steps.length) { SoundFX.click(); renderEssaySolution(essayStepShown + 1); }
+    });
+    document.getElementById('btnToggleSol').addEventListener('click', () => {
+      const e = ESSAY_LIST[curEssay];
+      SoundFX.click();
+      renderEssaySolution(essayStepShown >= e.steps.length ? 0 : e.steps.length);
+    });
+
+    /* ==========================================================================
+       KHỞI TẠO TOÀN BỘ HỌC LIỆU KHI TẢI TRANG
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuizCard();
+      renderPOS();
+      loadEssay(0);
+      renderAllMath();
+    });
+  </script>
+</body>
+</html>

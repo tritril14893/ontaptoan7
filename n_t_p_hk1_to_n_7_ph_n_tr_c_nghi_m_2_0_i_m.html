@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập HK1 Toán 7 – Phần Trắc Nghiệm (Chinh Phục Trọn 2,0 Điểm)</title>
+  <!-- KaTeX chuẩn LaTeX (có lớp dự phòng HTML/CSS sạch đẹp khi ngoại tuyến) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU SẮC & THIẾT LẬP CHUNG (TỐI ƯU TRÌNH CHIẾU 16:9)
+       ========================================================================== */
+    :root {
+      --bg1: #eef5ff;
+      --bg2: #e0ecff;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --border: #d5e2f4;
+      --text: #0f172a;
+      --muted: #475569;
+
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --orange: #ea580c;
+      --orange-bg: #ffedd5;
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --rad-lg: 20px;
+      --rad-md: 14px;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Tinh chỉnh kích thước công thức toán */
+    .katex { font-size: 1.15em; }
+    .math-fb {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .fb-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.9em;
+    }
+    .fb-frac .num { border-bottom: 1.8px solid currentColor; padding: 0 4px 1px; }
+    .fb-frac .den { padding: 1px 4px 0; }
+
+    /* ==========================================================================
+       2. HEADER & THANH ĐIỀU HƯỚNG 2 PHẦN LỚN
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, #2563eb, #059669);
+      color: #fff; font-size: 20px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-text span {
+      display: block; font-size: 0.78rem; font-weight: 800;
+      color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .brand-text h1 { font-size: 1.1rem; font-weight: 900; line-height: 1.2; }
+
+    .main-nav {
+      display: flex;
+      background: var(--soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .main-nav-btn:hover { color: var(--primary-dark); background: var(--primary-light); }
+    .main-nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .header-tools { display: flex; gap: 8px; }
+    .tool-btn {
+      border: 2px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 0.9rem; font-weight: 700;
+      padding: 8px 13px; border-radius: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+    }
+    .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tool-btn.muted { background: var(--red-bg); border-color: #fca5a5; color: var(--red); }
+
+    /* ==========================================================================
+       3. KHUNG NỘI DUNG, THẺ & NÚT BẤM TIÊU CHUẨN
+       ========================================================================== */
+    .main-wrapper { max-width: 1480px; margin: 0 auto; padding: 18px 20px 30px; }
+    .major-section { display: none; animation: fadeIn 0.28s ease; }
+    .major-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.36s ease; }
+
+    .section-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .section-title { font-size: 1.48rem; font-weight: 900; }
+    .section-subtitle { font-size: 1rem; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--surface); border-radius: var(--rad-lg);
+      border: 1.5px solid var(--border); box-shadow: var(--shadow); padding: 20px;
+    }
+
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 16px;
+      font-family: inherit; font-size: 0.98rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; transition: all 0.18s; user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.28); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary { background: var(--soft); color: var(--text); border: 2px solid var(--border); }
+    .btn-secondary:hover { background: var(--primary-light); border-color: #93c5fd; color: var(--primary-dark); }
+    .btn-secondary.active-pill { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .sub-tabs {
+      display: inline-flex; background: var(--surface); padding: 6px;
+      border-radius: 14px; border: 2px solid var(--border); gap: 6px; flex-wrap: wrap;
+    }
+    .sub-tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.94rem; font-weight: 800;
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; transition: all 0.18s;
+    }
+    .sub-tab-btn:hover { color: var(--primary-dark); background: var(--primary-light); }
+    .sub-tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; animation: fadeIn 0.24s ease; }
+
+    .svg-box {
+      background: #fbfdff; border: 2px solid var(--border); border-radius: var(--rad-md);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; user-select: none; }
+
+    .remember-box {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 2px solid #93c5fd; border-radius: var(--rad-md);
+      padding: 15px 18px;
+    }
+    .remember-box h4 { color: var(--primary-dark); font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+
+    /* ==========================================================================
+       4. PHẦN 1 – TAB 1: SƠ ĐỒ TẬP HỢP SỐ & 4 THẺ KIẾN THỨC
+       ========================================================================== */
+    .venn-region { cursor: pointer; transition: all 0.2s ease; }
+    .venn-region:hover { filter: brightness(0.95); }
+    .venn-region.active { stroke-width: 5 !important; filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.45)); }
+
+    .set-info-panel {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 2px solid #93c5fd; border-radius: var(--rad-md);
+      padding: 18px; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+    }
+    .set-pill-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+    .set-pill {
+      border: 2px solid var(--border); background: #fff; color: var(--text);
+      font-family: inherit; font-size: 0.96rem; font-weight: 800;
+      padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: all 0.16s;
+    }
+    .set-pill.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+
+    .k-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 16px; padding: 15px; cursor: pointer;
+      transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .k-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12); }
+    .k-card-title { font-size: 1.02rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .k-card-ex {
+      display: none; margin-top: 10px; padding: 10px 12px;
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 10px;
+      font-size: 0.94rem; font-weight: 600; color: #78350f;
+    }
+    .k-card.open .k-card-ex { display: block; animation: fadeIn 0.2s ease; }
+
+    /* ==========================================================================
+       5. PHẦN 1 – TAB 2: GÓC & ĐƯỜNG THẲNG SONG SONG
+       ========================================================================== */
+    .control-box {
+      background: var(--soft); border: 2px solid var(--border);
+      border-radius: var(--rad-md); padding: 14px 16px; margin-bottom: 12px;
+    }
+    input[type="range"] {
+      width: 100%; height: 10px; border-radius: 999px;
+      background: #cbd5e1; outline: none; accent-color: var(--primary); cursor: pointer;
+    }
+
+    /* ==========================================================================
+       6. PHẦN 1 – TAB 3: TAM GIÁC & QUY TẮC THỨ TỰ VÀNG
+       ========================================================================== */
+    .tri-mini-card {
+      background: var(--soft); border: 2px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+      display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center;
+    }
+    .order-banner {
+      background: #0f172a; color: #fff; border-radius: 14px;
+      padding: 14px; text-align: center; font-size: 1.5rem; font-weight: 900;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .pos-tag {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 38px; border-radius: 9px; color: #fff; font-size: 1.3rem;
+    }
+    .p1 { background: #dc2626; }
+    .p2 { background: #2563eb; }
+    .p3 { background: #059669; }
+
+    .pair-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .pair-btn {
+      border: 2px solid var(--border); background: var(--soft); border-radius: 10px;
+      padding: 9px 6px; font-family: inherit; font-size: 0.96rem; font-weight: 800;
+      cursor: pointer; transition: all 0.16s;
+    }
+    .pair-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .pair-btn.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+
+    /* ==========================================================================
+       7. PHẦN 2: LUYỆN TẬP TRẮC NGHIỆM (CHẾ ĐỘ A & CHẾ ĐỘ B)
+       ========================================================================== */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-btn {
+      border: 2px solid var(--border); background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 0.92rem; font-weight: 800;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: all 0.16s;
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #059669); width: 0%; transition: width 0.3s ease; }
+
+    .q-stage {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 2.5px solid #bfdbfe; border-radius: 18px;
+      padding: 22px 24px; margin-bottom: 16px;
+    }
+    .q-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .q-tag {
+      background: var(--primary-light); color: var(--primary-dark);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 800;
+    }
+    .q-text { font-size: 1.24rem; font-weight: 800; color: var(--text); line-height: 1.5; }
+
+    .mcq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .mcq-opt {
+      border: 2.5px solid var(--border); background: #fff; border-radius: 14px;
+      padding: 15px 18px; font-family: inherit; font-size: 1.1rem; font-weight: 800;
+      text-align: left; cursor: pointer; color: var(--text);
+      display: flex; align-items: center; gap: 12px; transition: all 0.16s;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; transform: translateY(-1px); }
+    .mcq-opt .opt-letter {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--soft);
+      border: 1.5px solid var(--border); display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; flex-shrink: 0;
+    }
+    .mcq-opt.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .mcq-opt.selected .opt-letter { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .mcq-opt.opt-ok { border-color: var(--ok); background: var(--ok-bg); color: #166534; }
+    .mcq-opt.opt-ok .opt-letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .mcq-opt.opt-err { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
+    .mcq-opt.opt-err .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .explain-box {
+      display: none; border-radius: 14px; padding: 14px 18px;
+      font-size: 1.03rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .explain-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .explain-box.ok { background: var(--ok-bg); border: 2px solid #86efac; color: #166534; }
+    .explain-box.err { background: var(--red-bg); border: 2px solid #fca5a5; color: #991b1b; }
+
+    /* Chế độ B: Thi thử 2,0 điểm */
+    .exam-hud {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      background: var(--soft); border: 2px solid var(--border);
+      border-radius: 16px; padding: 12px 16px; margin-bottom: 16px;
+    }
+    .exam-num-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+    .e-pill {
+      width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--border);
+      background: #fff; font-weight: 900; font-size: 1rem; cursor: pointer; color: var(--muted);
+    }
+    .e-pill.answered { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .e-pill.current { background: var(--primary); border-color: var(--primary-dark); color: #fff; transform: scale(1.06); }
+    .e-pill.rev-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .e-pill.rev-err { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .timer-badge {
+      background: #0f172a; color: #fde047; padding: 7px 16px;
+      border-radius: 999px; font-weight: 900; font-size: 1.08rem;
+    }
+
+    .summary-banner {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      border-radius: 18px; padding: 24px; text-align: center; margin-bottom: 18px;
+    }
+    .review-card {
+      background: #fff; border: 2px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .review-card.r-ok { border-left: 6px solid var(--ok); }
+    .review-card.r-err { border-left: 6px solid var(--red); }
+
+    @media (max-width: 1080px) {
+      .grid-main, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .main-wrapper { padding: 12px; }
+      .section-title { font-size: 1.24rem; }
+      .mcq-grid { grid-template-columns: 1fr; }
+      .q-text { font-size: 1.08rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== THANH ĐIỀU HƯỚNG CHÍNH TRÊN CÙNG ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">7</div>
+        <div class="brand-text">
+          <span>Ôn tập Cuối Học kì I • Toán 7</span>
+          <h1>Phần Trắc Nghiệm — Chinh Phục Trọn 2,0 Điểm</h1>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Chuyển đổi 2 phần lớn">
+        <button class="main-nav-btn active" data-major="part1">📘 PHẦN 1: ÔN TẬP LÝ THUYẾT (4 CHỦ ĐỀ)</button>
+        <button class="main-nav-btn" data-major="part2">✏️ PHẦN 2: LUYỆN TẬP TRẮC NGHIỆM (2,0 ĐIỂM)</button>
+      </nav>
+
+      <div class="header-tools">
+        <button id="btnSound" class="tool-btn"><span id="soundIcon">🔊</span> <span id="soundLabel">Âm thanh</span></button>
+        <button id="btnFullscreen" class="tool-btn">⛶ Trình chiếu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+
+    <!-- ====================================================================
+         PHẦN 1: ÔN TẬP LÝ THUYẾT TRỌNG TÂM (4 TAB TƯƠNG TÁC)
+         ==================================================================== -->
+    <section id="part1" class="major-section active">
+      <div class="section-banner">
+        <div>
+          <h2 class="section-title">📘 Phần 1: Ôn tập Lý thuyết trọng tâm (Phủ trọn 8 câu Trắc nghiệm)</h2>
+          <p class="section-subtitle">Chọn từng chủ đề để tương tác trực quan với sơ đồ, hình vẽ SVG và các chốt kiến thức cốt lõi.</p>
+        </div>
+
+        <div class="sub-tabs" role="tablist">
+          <button class="sub-tab-btn active" data-t1="t1_num">1️⃣ Số hữu tỉ &amp; Số thực</button>
+          <button class="sub-tab-btn" data-t1="t1_ang">2️⃣ Góc &amp; Song song</button>
+          <button class="sub-tab-btn" data-t1="t1_tri">3️⃣ Tam giác bằng nhau</button>
+          <button class="sub-tab-btn" data-t1="t1_stat">4️⃣ Thống kê &amp; Biểu đồ</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SỐ HỮU TỈ, SỐ VÔ TỈ & SỐ THỰC (PHỦ CÂU 1, 2, 3) -->
+      <div id="t1_num" class="sub-panel active">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="grid-main">
+            <!-- Sơ đồ Venn tương tác bằng SVG -->
+            <div class="svg-box">
+              <svg id="svgVenn" viewBox="0 0 620 360" aria-label="Sơ đồ các tập hợp số N, Z, Q, I, R">
+                <rect width="620" height="360" fill="#fbfdff" />
+                <!-- Tập R bao ngoài -->
+                <rect id="vennR" class="venn-region" x="18" y="18" width="584" height="324" rx="26" fill="#f1f5f9" stroke="#334155" stroke-width="3" onclick="selectSet('R')" />
+                <text x="42" y="50" font-size="22" font-weight="900" fill="#0f172a" pointer-events="none">ℝ (Số thực)</text>
+
+                <!-- Tập Q (Số hữu tỉ) -->
+                <ellipse id="vennQ" class="venn-region active" cx="222" cy="192" rx="184" ry="128" fill="#dbeafe" stroke="#2563eb" stroke-width="3" onclick="selectSet('Q')" />
+                <text x="222" y="96" text-anchor="middle" font-size="20" font-weight="900" fill="#1d4ed8" pointer-events="none">ℚ (Số hữu tỉ)</text>
+
+                <!-- Tập Z (Số nguyên) -->
+                <ellipse id="vennZ" class="venn-region" cx="222" cy="210" rx="130" ry="92" fill="#d1fae5" stroke="#059669" stroke-width="3" onclick="selectSet('Z')" />
+                <text x="222" y="148" text-anchor="middle" font-size="19" font-weight="900" fill="#047857" pointer-events="none">ℤ (Số nguyên)</text>
+
+                <!-- Tập N (Số tự nhiên) -->
+                <ellipse id="vennN" class="venn-region" cx="222" cy="230" rx="74" ry="52" fill="#ffedd5" stroke="#ea580c" stroke-width="3" onclick="selectSet('N')" />
+                <text x="222" y="236" text-anchor="middle" font-size="19" font-weight="900" fill="#c2410c" pointer-events="none">ℕ (0, 1, 2...)</text>
+
+                <!-- Tập I (Số vô tỉ) nằm riêng biệt -->
+                <rect id="vennI" class="venn-region" x="424" y="76" width="156" height="232" rx="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="3" onclick="selectSet('I')" />
+                <text x="502" y="114" text-anchor="middle" font-size="20" font-weight="900" fill="#5b21b6" pointer-events="none">𝕀 (Số vô tỉ)</text>
+                <text x="502" y="168" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9" pointer-events="none">√2, √3, √5</text>
+                <text x="502" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9" pointer-events="none">π ≈ 3,1415...</text>
+                <text x="502" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6" pointer-events="none">Vô hạn không</text>
+                <text x="502" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6" pointer-events="none">tuần hoàn</text>
+              </svg>
+            </div>
+
+            <!-- Khung thông tin chi tiết tập hợp số -->
+            <div class="set-info-panel">
+              <div style="font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase;">
+                👆 Bấm trực tiếp vào vùng trên sơ đồ hoặc chọn nút:
+              </div>
+              <div class="set-pill-row" id="setPills">
+                <button class="set-pill" data-s="N" onclick="selectSet('N')">ℕ</button>
+                <button class="set-pill" data-s="Z" onclick="selectSet('Z')">ℤ</button>
+                <button class="set-pill active" data-s="Q" onclick="selectSet('Q')">ℚ</button>
+                <button class="set-pill" data-s="I" onclick="selectSet('I')">𝕀</button>
+                <button class="set-pill" data-s="R" onclick="selectSet('R')">ℝ</button>
+              </div>
+              <div id="setDetailBox"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 thẻ kiến thức trọng tâm bấm mở ví dụ nhanh -->
+        <div class="grid-4">
+          <div class="k-card open" onclick="toggleKCard(this)">
+            <div>
+              <div class="k-card-title"><span>1. Số đối</span><span>▾</span></div>
+              <p style="font-size: 0.94rem; font-weight: 600; color: var(--muted);">Số đối của <span data-tex="a"></span> là <span data-tex="-a"></span> (tổng hai số đối bằng <span data-tex="0"></span>).</p>
+            </div>
+            <div class="k-card-ex">
+              • Số đối của <span data-tex="-\dfrac{3}{5}"></span> là <span data-tex="\dfrac{3}{5}"></span>.<br />
+              • Số đối của <span data-tex="0"></span> là <span data-tex="0"></span>.
+            </div>
+          </div>
+
+          <div class="k-card open" onclick="toggleKCard(this)">
+            <div>
+              <div class="k-card-title"><span>2. Giá trị tuyệt đối</span><span>▾</span></div>
+              <p style="font-size: 0.94rem; font-weight: 600; color: var(--muted);"><span data-tex="|a| \ge 0"></span> với mọi <span data-tex="a \in \mathbb{R}"></span> (luôn không âm).</p>
+            </div>
+            <div class="k-card-ex">
+              • <span data-tex="|-3{,}5| = 3{,}5"></span><br />
+              • <span data-tex="\left|-\dfrac{4}{7}\right| = \dfrac{4}{7}"></span>
+            </div>
+          </div>
+
+          <div class="k-card open" onclick="toggleKCard(this)">
+            <div>
+              <div class="k-card-title"><span>3. Căn bậc hai số học</span><span>▾</span></div>
+              <p style="font-size: 0.94rem; font-weight: 600; color: var(--muted);">Với <span data-tex="a \ge 0"></span>, <span data-tex="\sqrt{a} = x"></span> với <span data-tex="x \ge 0,\; x^2 = a"></span>.</p>
+            </div>
+            <div class="k-card-ex">
+              • <span data-tex="\sqrt{49} = 7"></span>.<br />
+              ⚠️ <strong>KHÔNG</strong> chọn <span data-tex="-7"></span> hay <span data-tex="\pm 7"></span>!
+            </div>
+          </div>
+
+          <div class="k-card open" onclick="toggleKCard(this)">
+            <div>
+              <div class="k-card-title"><span>4. Số thập phân &amp; Làm tròn</span><span>▾</span></div>
+              <p style="font-size: 0.94rem; font-weight: 600; color: var(--muted);">Phân biệt hữu hạn và vô hạn tuần hoàn; làm tròn hàng phần trăm.</p>
+            </div>
+            <div class="k-card-ex">
+              • Hữu hạn: <span data-tex="\dfrac{3}{4} = 0{,}75"></span>.<br />
+              • Tuần hoàn: <span data-tex="0{,}333\dots = 0{,}(3)"></span>.<br />
+              • Làm tròn <span data-tex="3{,}146 \approx 3{,}15"></span>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: GÓC & ĐƯỜNG THẲNG SONG SONG (PHỦ CÂU 4, 5) -->
+      <div id="t1_ang" class="sub-panel">
+        <div class="card">
+          <div class="grid-main">
+            <div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;" id="angModeBtns">
+                <button class="btn btn-secondary active-pill" onclick="setAngMode('bisector', this)">📐 A. Tia phân giác</button>
+                <button class="btn btn-secondary" onclick="setAngMode('intersect', this)">✖️ B. Đối đỉnh &amp; Kề bù</button>
+                <button class="btn btn-secondary" onclick="setAngMode('parallel', this)">═ C. Đường thẳng song song</button>
+              </div>
+
+              <div class="svg-box" style="margin-bottom: 12px;">
+                <svg id="svgAngleLab" viewBox="0 0 600 350" aria-label="Mô phỏng góc và đường thẳng song song"></svg>
+              </div>
+
+              <!-- Điều khiển riêng theo từng chế độ -->
+              <div id="angCtrlBisector" class="control-box" style="margin-bottom: 0;">
+                <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 6px;">
+                  <span>Chỉnh số đo góc <span data-tex="\widehat{xOy}"></span> (40° – 160°):</span>
+                  <span id="bisDegLbl" style="color: var(--primary); font-size: 1.15rem;">80°</span>
+                </div>
+                <input type="range" id="slBisector" min="40" max="160" value="80" step="10" />
+              </div>
+
+              <div id="angCtrlIntersect" class="control-box" style="display: none; margin-bottom: 0;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <button class="btn btn-primary" style="flex: 1;" onclick="setIntersectHighlight('vert')">👀 Xem góc đối đỉnh (Bằng nhau)</button>
+                  <button class="btn btn-warning" style="flex: 1;" onclick="setIntersectHighlight('supp')">👀 Xem góc kề bù (Tổng 180°)</button>
+                </div>
+              </div>
+
+              <div id="angCtrlParallel" class="control-box" style="display: none; margin-bottom: 0;">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <button class="btn btn-primary" style="flex: 1;" onclick="setParallelHighlight('alt')">👀 Góc so le trong (Bằng nhau)</button>
+                  <button class="btn btn-success" style="flex: 1;" onclick="setParallelHighlight('corr')">👀 Góc đồng vị (Bằng nhau)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hộp Ghi nhớ "3 Chốt Vàng" cho Câu 5 -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+              <div class="remember-box" style="flex: 1;">
+                <h4>⭐ "3 CHỐT VÀNG" CHINH PHỤC CÂU 5</h4>
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px; font-size: 1rem; font-weight: 600;">
+                  <div style="background: #fff; padding: 12px 14px; border-radius: 12px; border-left: 5px solid var(--primary);">
+                    <strong>1. Tiên đề Euclid:</strong> Qua một điểm nằm ngoài một đường thẳng cho trước, <strong>chỉ có duy nhất một</strong> đường thẳng song song với đường thẳng đó.
+                  </div>
+                  <div style="background: #fff; padding: 12px 14px; border-radius: 12px; border-left: 5px solid var(--green);">
+                    <strong>2. Quan hệ song song – vuông góc:</strong><br />
+                    • <span data-tex="a \parallel c"></span> và <span data-tex="b \parallel c \Rightarrow a \parallel b"></span>.<br />
+                    • <span data-tex="a \perp c"></span> và <span data-tex="b \perp c \Rightarrow a \parallel b"></span>.<br />
+                    • <span data-tex="a \parallel b"></span> và <span data-tex="c \perp a \Rightarrow c \perp b"></span>.
+                  </div>
+                  <div style="background: #fff; padding: 12px 14px; border-radius: 12px; border-left: 5px solid var(--orange);">
+                    <strong>3. Hai đường thẳng vuông góc:</strong> Cắt nhau tạo thành <strong>4 góc vuông</strong> (mỗi góc bằng <span data-tex="90^\circ"></span>).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TAM GIÁC & HAI TAM GIÁC BẰNG NHAU (PHỦ CÂU 6) -->
+      <div id="t1_tri" class="sub-panel">
+        <div class="grid-main">
+          <!-- Cột trái: 3 thẻ tính chất tam giác kèm SVG nhỏ gọn -->
+          <div class="card">
+            <h3 style="font-size: 1.15rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 12px;">
+              🔺 3 Tính chất góc tam giác hay hỏi
+            </h3>
+
+            <div class="tri-mini-card">
+              <svg viewBox="0 0 110 86" style="background:#fff;border-radius:10px;border:1.5px solid var(--border);">
+                <polygon points="55,12 14,74 96,74" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" />
+                <text x="55" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">A</text>
+                <text x="27" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#2563eb">B</text>
+                <text x="83" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#059669">C</text>
+              </svg>
+              <div>
+                <div style="font-weight: 900; color: var(--primary-dark);">1. Tổng 3 góc trong một tam giác</div>
+                <p style="font-size: 0.94rem; font-weight: 600;">Luôn bằng <span data-tex="180^\circ"></span>: <span data-tex="\widehat{A} + \widehat{B} + \widehat{C} = 180^\circ"></span>.</p>
+              </div>
+            </div>
+
+            <div class="tri-mini-card">
+              <svg viewBox="0 0 110 86" style="background:#fff;border-radius:10px;border:1.5px solid var(--border);">
+                <polygon points="22,14 22,72 92,72" fill="#d1fae5" stroke="#059669" stroke-width="2.5" />
+                <path d="M 22 60 L 34 60 L 34 72" fill="none" stroke="#0f172a" stroke-width="2" />
+                <text x="33" y="36" font-size="11" font-weight="900" fill="#dc2626">B</text>
+                <text x="72" y="68" font-size="11" font-weight="900" fill="#2563eb">C</text>
+              </svg>
+              <div>
+                <div style="font-weight: 900; color: var(--green);">2. Tam giác vuông tại A</div>
+                <p style="font-size: 0.94rem; font-weight: 600;">Hai góc nhọn phụ nhau: <span data-tex="\widehat{B} + \widehat{C} = 90^\circ"></span>.</p>
+              </div>
+            </div>
+
+            <div class="tri-mini-card" style="margin-bottom: 0;">
+              <svg viewBox="0 0 110 86" style="background:#fff;border-radius:10px;border:1.5px solid var(--border);">
+                <polygon points="55,12 18,74 92,74" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5" />
+                <line x1="31" y1="40" x2="42" y2="46" stroke="#dc2626" stroke-width="2.2" />
+                <line x1="79" y1="40" x2="68" y2="46" stroke="#dc2626" stroke-width="2.2" />
+                <text x="55" y="10" text-anchor="middle" font-size="10" font-weight="900">A</text>
+                <text x="30" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#ea580c">B</text>
+                <text x="80" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#ea580c">C</text>
+              </svg>
+              <div>
+                <div style="font-weight: 900; color: var(--orange);">3. Tam giác cân tại A</div>
+                <p style="font-size: 0.94rem; font-weight: 600;">Hai cạnh bên <span data-tex="AB = AC"></span> và hai góc ở đáy <span data-tex="\widehat{B} = \widehat{C}"></span>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Công cụ QUY TẮC THỨ TỰ VÀNG -->
+          <div class="card">
+            <h3 style="font-size: 1.15rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 10px;">
+              ⭐ Công cụ: "QUY TẮC THỨ TỰ VÀNG"
+            </h3>
+
+            <div class="order-banner">
+              <span>Δ<span class="pos-tag p1">A</span><span class="pos-tag p2">B</span><span class="pos-tag p3">C</span></span>
+              <span style="color: #fde047;">=</span>
+              <span>Δ<span class="pos-tag p1">M</span><span class="pos-tag p2">N</span><span class="pos-tag p3">P</span></span>
+            </div>
+
+            <div class="svg-box" style="margin-bottom: 10px;">
+              <svg id="svgCongruent" viewBox="0 0 560 215" aria-label="Hai tam giác bằng nhau ABC và MNP"></svg>
+            </div>
+
+            <div class="pair-grid" id="pairBtns">
+              <button class="pair-btn active" data-p="s1" onclick="hlCongruent('s1')">AB = MN</button>
+              <button class="pair-btn" data-p="s2" onclick="hlCongruent('s2')">BC = NP</button>
+              <button class="pair-btn" data-p="s3" onclick="hlCongruent('s3')">AC = MP</button>
+              <button class="pair-btn" data-p="a1" onclick="hlCongruent('a1')">∠A = ∠M</button>
+              <button class="pair-btn" data-p="a2" onclick="hlCongruent('a2')">∠B = ∠N</button>
+              <button class="pair-btn" data-p="a3" onclick="hlCongruent('a3')">∠C = ∠P</button>
+            </div>
+
+            <div style="background: var(--amber-bg); border: 2px solid #fcd34d; border-radius: 12px; padding: 10px 14px; font-size: 0.94rem; font-weight: 700; color: #78350f;">
+              💡 <strong>Chốt nhanh tam giác vuông:</strong> Hai tam giác vuông có <strong>hai cạnh góc vuông tương ứng bằng nhau</strong> thì bằng nhau theo trường hợp <strong>c.g.c</strong> (vì góc vuông nằm xen giữa).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: THỐNG KÊ & CHỌN BIỂU ĐỒ (PHỦ CÂU 7, 8) -->
+      <div id="t1_stat" class="sub-panel">
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <!-- Biểu đồ quạt tròn -->
+          <div class="card" style="border-top: 6px solid var(--primary);">
+            <h3 style="font-size: 1.22rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 10px;">
+              ◔ Biểu đồ hình quạt tròn
+            </h3>
+            <div class="svg-box" style="margin-bottom: 12px;">
+              <svg viewBox="0 0 420 210">
+                <rect width="420" height="210" fill="#fbfdff" />
+                <circle cx="120" cy="105" r="78" fill="#dbeafe" stroke="#1e293b" stroke-width="2.5" />
+                <path d="M 120 105 L 120 27 A 78 78 0 0 1 194 129 Z" fill="#2563eb" stroke="#fff" stroke-width="2" />
+                <path d="M 120 105 L 194 129 A 78 78 0 0 1 74 168 Z" fill="#059669" stroke="#fff" stroke-width="2" />
+                <path d="M 120 105 L 74 168 A 78 78 0 0 1 120 27 Z" fill="#f59e0b" stroke="#fff" stroke-width="2" />
+                <text x="235" y="70" font-size="16" font-weight="900" fill="#1d4ed8">■ Tốt (30%)</text>
+                <text x="235" y="108" font-size="16" font-weight="900" fill="#047857">■ Khá (40%)</text>
+                <text x="235" y="146" font-size="16" font-weight="900" fill="#b45309">■ Đạt (30%)</text>
+              </svg>
+            </div>
+            <p style="font-size: 1rem; font-weight: 600;">
+              • Dùng để biểu diễn <strong>tỉ lệ phần trăm (%)</strong> của từng thành phần so với tổng thể (học lực, môn thể thao, phương tiện đến trường).<br />
+              • <strong>Chốt nhớ:</strong> Tổng tỉ lệ phần trăm của tất cả các thành phần luôn bằng <strong style="color: var(--red);">100%</strong>.
+            </p>
+          </div>
+
+          <!-- Biểu đồ đoạn thẳng -->
+          <div class="card" style="border-top: 6px solid var(--green);">
+            <h3 style="font-size: 1.22rem; font-weight: 900; color: var(--green); margin-bottom: 10px;">
+              📈 Biểu đồ đoạn thẳng
+            </h3>
+            <div class="svg-box" style="margin-bottom: 12px;">
+              <svg viewBox="0 0 420 210">
+                <rect width="420" height="210" fill="#fbfdff" />
+                <line x1="48" y1="172" x2="390" y2="172" stroke="#334155" stroke-width="2.5" />
+                <line x1="48" y1="172" x2="48" y2="24" stroke="#334155" stroke-width="2.5" />
+                <polyline points="85,140 155,95 225,112 295,60 365,45" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="85" cy="140" r="6" fill="#059669" />
+                <circle cx="155" cy="95" r="6" fill="#059669" />
+                <circle cx="225" cy="112" r="6" fill="#059669" />
+                <circle cx="295" cy="60" r="6" fill="#059669" />
+                <circle cx="365" cy="45" r="6" fill="#059669" />
+                <text x="85" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">6h</text>
+                <text x="155" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">9h</text>
+                <text x="225" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">12h</text>
+                <text x="295" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">15h</text>
+                <text x="365" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">18h</text>
+              </svg>
+            </div>
+            <p style="font-size: 1rem; font-weight: 600;">
+              • Dùng để biểu diễn <strong>sự thay đổi / tăng giảm theo thời gian</strong> (qua các giờ, tháng, quý, năm).<br />
+              • <strong>Ví dụ:</strong> Nhiệt độ trong ngày, dân số, lượng mưa, doanh thu, số học sinh giỏi qua các năm.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hộp phân biệt dữ liệu định lượng / định tính -->
+        <div class="grid-2">
+          <div class="remember-box">
+            <h4>🔢 Dữ liệu định lượng (Số liệu)</h4>
+            <p style="font-size: 0.98rem; font-weight: 600;">Biểu thị bằng <strong>số</strong> (đo đạc, cân đong, đếm được): <em>cân nặng, chiều cao, điểm kiểm tra, số học sinh</em>.</p>
+          </div>
+          <div class="remember-box" style="background: linear-gradient(135deg, #fff7ed, #ffedd5); border-color: #fdba74;">
+            <h4 style="color: #9a3412;">🏷️ Dữ liệu định tính (Không phải số)</h4>
+            <p style="font-size: 0.98rem; font-weight: 600; color: #7c2d12;">Biểu thị bằng <strong>từ ngữ, phân loại</strong>: <em>tên các môn học, màu sắc yêu thích, xếp loại hạnh kiểm</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PHẦN 2: LUYỆN TẬP TRẮC NGHIỆM (CHẾ ĐỘ A & CHẾ ĐỘ B)
+         ==================================================================== -->
+    <section id="part2" class="major-section">
+      <div class="section-banner">
+        <div>
+          <h2 class="section-title">✏️ Phần 2: Luyện tập Trắc nghiệm &amp; Thi thử chuẩn 2,0 điểm</h2>
+          <p class="section-subtitle">Luyện phản xạ theo từng chủ đề hoặc làm trọn bộ 8 câu thi thử giống đề kiểm tra cuối HK1.</p>
+        </div>
+
+        <div class="sub-tabs" role="tablist">
+          <button class="sub-tab-btn active" data-p2mode="modePractice">📚 Chế độ A: Luyện theo chủ đề (16 câu)</button>
+          <button class="sub-tab-btn" data-p2mode="modeExam">🏆 Chế độ B: Thi thử chuẩn HK1 (8 câu – 2,0đ)</button>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ A: LUYỆN TẬP THEO CHỦ ĐỀ (16 CÂU) -->
+      <div id="modePractice" class="sub-panel active">
+        <div class="card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
+            <div class="filter-bar" style="margin-bottom: 0;" id="filterBar">
+              <button class="filter-btn active" data-cat="all">Tất cả (16)</button>
+              <button class="filter-btn" data-cat="num">Số học (6)</button>
+              <button class="filter-btn" data-cat="ang">Góc &amp; Song song (4)</button>
+              <button class="filter-btn" data-cat="tri">Tam giác (3)</button>
+              <button class="filter-btn" data-cat="stat">Biểu đồ &amp; Dữ liệu (3)</button>
+            </div>
+            <div style="background: var(--amber-bg); border: 2px solid #f59e0b; color: #92400e; padding: 7px 16px; border-radius: 999px; font-weight: 900;">
+              ✅ Đúng: <span id="pScore">0</span> / <span id="pTotal">16</span>
+            </div>
+          </div>
+
+          <div class="progress-track"><div class="progress-fill" id="pBar"></div></div>
+
+          <div class="q-stage">
+            <div class="q-meta">
+              <span class="q-tag" id="pCatTag">Số học</span>
+              <span style="font-weight: 800; color: var(--muted);" id="pCounter">Câu 1 / 16</span>
+            </div>
+            <div class="q-text" id="pQText"></div>
+          </div>
+
+          <div class="mcq-grid" id="pOptions"></div>
+
+          <div class="explain-box" id="pExplain"></div>
+
+          <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" id="btnPReset">↺ Làm lại nhóm này</button>
+            <button class="btn btn-primary" id="btnPNext">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHẾ ĐỘ B: THI THỬ CHUẨN ĐỀ HK1 (8 CÂU – THANG 2,0 ĐIỂM) -->
+      <div id="modeExam" class="sub-panel">
+        <div class="card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="mockSelector">
+              <button class="btn btn-secondary active-pill" data-mock="0">📝 Đề thi thử số 1</button>
+              <button class="btn btn-secondary" data-mock="1">📝 Đề thi thử số 2</button>
+              <button class="btn btn-secondary" data-mock="2">📝 Đề thi thử số 3</button>
+            </div>
+            <div class="timer-badge" id="examTimer">⏱ 00:00</div>
+          </div>
+
+          <!-- Khu vực đang làm bài -->
+          <div id="examActiveView">
+            <div class="exam-hud">
+              <div class="exam-num-pills" id="examPills"></div>
+              <button class="btn btn-success" id="btnSubmitExam">📩 Nộp bài chấm điểm (2,0đ)</button>
+            </div>
+
+            <div class="q-stage">
+              <div class="q-meta">
+                <span class="q-tag" id="eQTag">Câu 1 / 8 • 0,25 điểm</span>
+                <span style="font-weight: 800; color: var(--muted);" id="eAnsweredCnt">Đã chọn: 0 / 8</span>
+              </div>
+              <div class="q-text" id="eQText"></div>
+            </div>
+
+            <div class="mcq-grid" id="eOptions"></div>
+
+            <div style="display: flex; justify-content: space-between; gap: 10px;">
+              <button class="btn btn-secondary" id="btnEPrev">← Câu trước</button>
+              <button class="btn btn-primary" id="btnENext">Câu tiếp theo →</button>
+            </div>
+          </div>
+
+          <!-- Khu vực tổng kết & xem lại sau khi nộp bài -->
+          <div id="examReviewView" style="display: none;">
+            <div class="summary-banner">
+              <div id="eBadgeIcon" style="font-size: 3.4rem; margin-bottom: 4px;">🏆</div>
+              <div style="font-size: 2rem; font-weight: 900; color: #fde047;" id="eFinalScore">2,00 / 2,00 điểm</div>
+              <div style="font-size: 1.15rem; font-weight: 800; margin-top: 4px;" id="eRankTitle"></div>
+              <div style="font-size: 0.96rem; color: #cbd5e1; margin-top: 4px;" id="eTimeSummary"></div>
+              <div style="display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+                <button class="btn btn-primary" id="btnRetryExam">🔄 Làm lại đề này</button>
+                <button class="btn btn-warning" id="btnNextMock">📝 Chuyển đề khác →</button>
+              </div>
+            </div>
+            <div id="eReviewList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. HIỂN THỊ CÔNG THỨC CHUẨN LATEX 2 LỚP (KATEX + FALLBACK HTML/CSS)
+       ========================================================================== */
+    function fallbackTex(s) {
+      let out = s.trim();
+      out = out.replace(/\\dfrac\{([^}]+)\}\{([^}]+)\}/g, '<span class="fb-frac"><span class="num">$1</span><span class="den">$2</span></span>');
+      out = out.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '<span class="fb-frac"><span class="num">$1</span><span class="den">$2</span></span>');
+      out = out.replace(/\\sqrt\{([^}]+)\}/g, '√($1)');
+      out = out.replace(/\\widehat\{([^}]+)\}/g, '∠$1');
+      out = out.replace(/\\mathbb\{N\}/g, 'ℕ').replace(/\\mathbb\{Z\}/g, 'ℤ').replace(/\\mathbb\{Q\}/g, 'ℚ').replace(/\\mathbb\{I\}/g, '𝕀').replace(/\\mathbb\{R\}/g, 'ℝ');
+      out = out.replace(/\\triangle/g, '△').replace(/\\parallel/g, '∥').replace(/\\perp/g, '⊥');
+      out = out.replace(/\\Rightarrow/g, '⇒').replace(/\\ge/g, '≥').replace(/\\le/g, '≤').replace(/\\pm/g, '±');
+      out = out.replace(/\\cdot/g, '·').replace(/\\dots/g, '…').replace(/\^\\circ/g, '°').replace(/\^2/g, '²');
+      out = out.replace(/\\left\|/g, '|').replace(/\\right\|/g, '|').replace(/\\;/g, ' ').replace(/\{,\}/g, ',');
+      return `<span class="math-fb">${out}</span>`;
+    }
+
+    function renderMath(texStr) {
+      if (window.katex && typeof window.katex.renderToString === 'function') {
+        try { return window.katex.renderToString(texStr, { throwOnError: false }); } catch (_) {}
+      }
+      return fallbackTex(texStr);
+    }
+
+    // Tự động thay các đoạn $...$ trong chuỗi văn bản thành công thức LaTeX
+    function formatRichMath(str) {
+      return str.replace(/\$([^$]+)\$/g, (_, expr) => renderMath(expr));
+    }
+
+    function renderStaticMath() {
+      document.querySelectorAll('[data-tex]').forEach(el => {
+        el.innerHTML = renderMath(el.getAttribute('data-tex'));
+      });
+    }
+
+    /* ==========================================================================
+       2. ÂM THANH PHẢN HỒI WEB AUDIO API
+       ========================================================================== */
+    const SoundFX = {
+      ctx: null, enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(f, dur, type = 'sine', vol = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init(); if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t); o.stop(t + dur + 0.02);
+        } catch (_) {}
+      },
+      click() { this.tone(560, 0.055, 'triangle', 0.08); },
+      ok()    { this.tone(523, 0.1, 'sine', 0.13, 0); this.tone(659, 0.1, 'sine', 0.13, 0.08); this.tone(784, 0.18, 'sine', 0.14, 0.15); },
+      err()   { this.tone(240, 0.12, 'sawtooth', 0.09, 0); this.tone(185, 0.16, 'sawtooth', 0.09, 0.1); },
+      win()   { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.14, i * 0.09)); }
+    };
+
+    const btnSound = document.getElementById('btnSound');
+    btnSound.addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('soundIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = SoundFX.enabled ? 'Âm thanh' : 'Đã tắt';
+      btnSound.classList.toggle('muted', !SoundFX.enabled);
+      if (SoundFX.enabled) SoundFX.click();
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      SoundFX.click();
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+
+    /* ==========================================================================
+       3. ĐIỀU HƯỚNG 2 PHẦN LỚN & CÁC TAB CON
+       ========================================================================== */
+    document.querySelectorAll('.main-nav-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        SoundFX.click();
+        const id = b.dataset.major;
+        document.querySelectorAll('.main-nav-btn').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.major-section').forEach(s => s.classList.toggle('active', s.id === id));
+      });
+    });
+
+    document.querySelectorAll('[data-t1]').forEach(b => {
+      b.addEventListener('click', () => {
+        SoundFX.click();
+        const id = b.dataset.t1;
+        document.querySelectorAll('[data-t1]').forEach(x => x.classList.toggle('active', x === b));
+        ['t1_num', 't1_ang', 't1_tri', 't1_stat'].forEach(t => document.getElementById(t).classList.toggle('active', t === id));
+      });
+    });
+
+    document.querySelectorAll('[data-p2mode]').forEach(b => {
+      b.addEventListener('click', () => {
+        SoundFX.click();
+        const id = b.dataset.p2mode;
+        document.querySelectorAll('[data-p2mode]').forEach(x => x.classList.toggle('active', x === b));
+        ['modePractice', 'modeExam'].forEach(m => document.getElementById(m).classList.toggle('active', m === id));
+      });
+    });
+
+    /* ==========================================================================
+       4. PHẦN 1 – TAB 1: SƠ ĐỒ TẬP HỢP SỐ & 4 THẺ KIẾN THỨC
+       ========================================================================== */
+    const SET_INFO = {
+      N: { name: 'Tập hợp số tự nhiên', sym: '\\mathbb{N}', desc: 'Gồm số $0$ và các số nguyên dương.', ex: '$0,\\; 1,\\; 2,\\; 3,\\; 10,\\dots$' },
+      Z: { name: 'Tập hợp số nguyên', sym: '\\mathbb{Z}', desc: 'Gồm số nguyên âm, số $0$ và số nguyên dương ($\\mathbb{N} \\subset \\mathbb{Z}$).', ex: '$-3,\\; -2,\\; -1,\\; 0,\\; 1,\\; 2,\\dots$' },
+      Q: { name: 'Tập hợp số hữu tỉ', sym: '\\mathbb{Q}', desc: 'Viết được dưới dạng phân số $\\dfrac{a}{b}$ ($a, b \\in \\mathbb{Z},\\; b \\ne 0$); gồm số thập phân hữu hạn và vô hạn tuần hoàn.', ex: '$\\dfrac{3}{4} = 0{,}75;\\; -\\dfrac{5}{7};\\; 0{,}(3);\\; \\sqrt{9} = 3$' },
+      I: { name: 'Tập hợp số vô tỉ', sym: '\\mathbb{I}', desc: 'Là các số thập phân vô hạn <strong>không</strong> tuần hoàn (không viết được thành phân số nguyên).', ex: '$\\sqrt{2},\\; \\sqrt{3},\\; \\sqrt{5},\\; \\pi \\approx 3{,}14159\\dots$' },
+      R: { name: 'Tập hợp số thực', sym: '\\mathbb{R}', desc: 'Bao gồm cả số hữu tỉ và số vô tỉ ($\\mathbb{Q}$ và $\\mathbb{I}$ đều là tập con của $\\mathbb{R}$).', ex: 'Mọi số trên trục số: $-2{,}5;\\; 0;\\; \\dfrac{1}{3};\\; \\sqrt{5};\\; \\pi$' }
+    };
+
+    function selectSet(key) {
+      SoundFX.click();
+      ['N', 'Z', 'Q', 'I', 'R'].forEach(k => {
+        document.getElementById(`venn${k}`).classList.toggle('active', k === key);
+      });
+      document.querySelectorAll('#setPills .set-pill').forEach(p => p.classList.toggle('active', p.dataset.s === key));
+      const info = SET_INFO[key];
+      document.getElementById('setDetailBox').innerHTML = `
+        <div style="font-size:1.25rem;font-weight:900;color:var(--primary-dark);">${info.name} — Kí hiệu: ${renderMath(info.sym)}</div>
+        <div style="font-size:1rem;font-weight:600;margin-top:6px;">• <strong>Đặc điểm:</strong> ${formatRichMath(info.desc)}</div>
+        <div style="font-size:1rem;font-weight:700;margin-top:6px;color:var(--green);">• <strong>Ví dụ:</strong> ${formatRichMath(info.ex)}</div>
+      `;
+    }
+
+    function toggleKCard(card) {
+      SoundFX.click();
+      card.classList.toggle('open');
+    }
+
+    /* ==========================================================================
+       5. PHẦN 1 – TAB 2: GÓC & ĐƯỜNG THẲNG SONG SONG (3 CHẾ ĐỘ SVG)
+       ========================================================================== */
+    let angMode = 'bisector';
+    let intersectHL = 'vert';
+    let parallelHL = 'alt';
+
+    function setAngMode(mode, btn) {
+      SoundFX.click();
+      angMode = mode;
+      document.querySelectorAll('#angModeBtns .btn').forEach(b => b.classList.toggle('active-pill', b === btn));
+      document.getElementById('angCtrlBisector').style.display = mode === 'bisector' ? 'block' : 'none';
+      document.getElementById('angCtrlIntersect').style.display = mode === 'intersect' ? 'block' : 'none';
+      document.getElementById('angCtrlParallel').style.display = mode === 'parallel' ? 'block' : 'none';
+      renderAngleLab();
+    }
+
+    function setIntersectHighlight(type) { SoundFX.click(); intersectHL = type; renderAngleLab(); }
+    function setParallelHighlight(type)  { SoundFX.click(); parallelHL = type;  renderAngleLab(); }
+
+    function renderAngleLab() {
+      const svg = document.getElementById('svgAngleLab');
+      if (angMode === 'bisector') {
+        const deg = Number(document.getElementById('slBisector').value);
+        document.getElementById('bisDegLbl').textContent = `${deg}°`;
+        const half = deg / 2;
+        const ox = 280, oy = 295, R = 215;
+        const radFull = (deg * Math.PI) / 180;
+        const radHalf = (half * Math.PI) / 180;
+        const yx = ox + R * Math.cos(radFull), yy = oy - R * Math.sin(radFull);
+        const zx = ox + R * Math.cos(radHalf), zy = oy - R * Math.sin(radHalf);
+        const aR = 62;
+        const ax1 = ox + aR, ay1 = oy;
+        const axMid = ox + aR * Math.cos(radHalf), ayMid = oy - aR * Math.sin(radHalf);
+        const ax2 = ox + aR * Math.cos(radFull), ay2 = oy - aR * Math.sin(radFull);
+
+        svg.innerHTML = `
+          <rect width="600" height="350" fill="#fbfdff" />
+          <path d="M ${ox} ${oy} L ${ax1} ${ay1} A ${aR} ${aR} 0 0 0 ${axMid.toFixed(1)} ${ayMid.toFixed(1)} Z" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="2.5" />
+          <path d="M ${ox} ${oy} L ${axMid.toFixed(1)} ${ayMid.toFixed(1)} A ${aR} ${aR} 0 0 0 ${ax2.toFixed(1)} ${ay2.toFixed(1)} Z" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="2.5" />
+          <line x1="${ox}" y1="${oy}" x2="${ox + R}" y2="${oy}" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="${ox}" y1="${oy}" x2="${yx.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="${ox}" y1="${oy}" x2="${zx.toFixed(1)}" y2="${zy.toFixed(1)}" stroke="#ea580c" stroke-width="3.5" stroke-dasharray="9 5" stroke-linecap="round" />
+          <circle cx="${ox}" cy="${oy}" r="5.5" fill="#0f172a" />
+          <text x="${ox - 16}" y="${oy + 22}" font-size="20" font-weight="900">O</text>
+          <text x="${ox + R + 12}" y="${oy + 6}" font-size="20" font-weight="900" font-style="italic">x</text>
+          <text x="${(yx - 10).toFixed(1)}" y="${(yy - 10).toFixed(1)}" font-size="20" font-weight="900" font-style="italic">y</text>
+          <text x="${(zx + 10).toFixed(1)}" y="${(zy - 8).toFixed(1)}" font-size="20" font-weight="900" font-style="italic" fill="#ea580c">z (Phân giác)</text>
+          <rect x="20" y="18" width="275" height="66" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2" />
+          <text x="34" y="45" font-size="16" font-weight="900" fill="#1d4ed8">∠xOy = ${deg}°</text>
+          <text x="34" y="71" font-size="16" font-weight="900" fill="#059669">∠xOz = ∠zOy = ${deg}° : 2 = ${half}°</text>
+        `;
+      } else if (angMode === 'intersect') {
+        const isVert = intersectHL === 'vert';
+        svg.innerHTML = `
+          <rect width="600" height="350" fill="#fbfdff" />
+          <!-- Hai góc tô sáng -->
+          ${isVert
+            ? `<path d="M 300 185 L 365 185 A 65 65 0 0 0 340 133 Z" fill="rgba(234,88,12,0.32)" stroke="#ea580c" stroke-width="3" />
+               <path d="M 300 185 L 235 185 A 65 65 0 0 0 260 237 Z" fill="rgba(234,88,12,0.32)" stroke="#ea580c" stroke-width="3" />`
+            : `<path d="M 300 185 L 365 185 A 65 65 0 0 0 340 133 Z" fill="rgba(37,99,235,0.3)" stroke="#2563eb" stroke-width="3" />
+               <path d="M 300 185 L 340 133 A 65 65 0 0 0 235 185 Z" fill="rgba(245,158,11,0.32)" stroke="#d97706" stroke-width="3" />`
+          }
+          <line x1="80" y1="185" x2="520" y2="185" stroke="#0f172a" stroke-width="3.5" />
+          <line x1="180" y1="325" x2="420" y2="45" stroke="#0f172a" stroke-width="3.5" />
+          <circle cx="300" cy="185" r="5.5" fill="#0f172a" />
+          <text x="382" y="168" font-size="18" font-weight="900" fill="${isVert ? '#ea580c' : '#2563eb'}">50°</text>
+          ${isVert
+            ? `<text x="200" y="218" font-size="18" font-weight="900" fill="#ea580c">50°</text>
+               <text x="300" y="34" text-anchor="middle" font-size="19" font-weight="900" fill="#ea580c">Hai góc đối đỉnh thì BẰNG NHAU (50° = 50°)</text>`
+            : `<text x="275" y="138" font-size="18" font-weight="900" fill="#b45309">130°</text>
+               <text x="300" y="34" text-anchor="middle" font-size="19" font-weight="900" fill="#1d4ed8">Hai góc kề bù có tổng bằng 180° (50° + 130° = 180°)</text>`
+          }
+        `;
+      } else {
+        const isAlt = parallelHL === 'alt';
+        svg.innerHTML = `
+          <rect width="600" height="350" fill="#fbfdff" />
+          ${isAlt
+            ? `<path d="M 340 115 L 285 115 A 55 55 0 0 0 307 158 Z" fill="rgba(234,88,12,0.34)" stroke="#ea580c" stroke-width="3" />
+               <path d="M 250 245 L 305 245 A 55 55 0 0 0 283 202 Z" fill="rgba(234,88,12,0.34)" stroke="#ea580c" stroke-width="3" />`
+            : `<path d="M 340 115 L 395 115 A 55 55 0 0 0 373 72 Z" fill="rgba(5,150,105,0.34)" stroke="#059669" stroke-width="3" />
+               <path d="M 250 245 L 305 245 A 55 55 0 0 0 283 202 Z" fill="rgba(5,150,105,0.34)" stroke="#059669" stroke-width="3" />`
+          }
+          <line x1="70" y1="115" x2="530" y2="115" stroke="#0f172a" stroke-width="3.5" />
+          <line x1="70" y1="245" x2="530" y2="245" stroke="#0f172a" stroke-width="3.5" />
+          <line x1="185" y1="335" x2="405" y2="25" stroke="#2563eb" stroke-width="3.2" />
+          <text x="546" y="121" font-size="20" font-weight="900" font-style="italic">a</text>
+          <text x="546" y="251" font-size="20" font-weight="900" font-style="italic">b</text>
+          <text x="415" y="42" font-size="20" font-weight="900" font-style="italic" fill="#2563eb">c</text>
+          <text x="300" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="${isAlt ? '#ea580c' : '#059669'}">
+            ${isAlt ? 'a ∥ b ⇒ Hai góc SO LE TRONG bằng nhau' : 'a ∥ b ⇒ Hai góc ĐỒNG VỊ bằng nhau'}
+          </text>
+        `;
+      }
+    }
+
+    document.getElementById('slBisector').addEventListener('input', renderAngleLab);
+
+    /* ==========================================================================
+       6. PHẦN 1 – TAB 3: QUY TẮC THỨ TỰ VÀNG (ΔABC = ΔMNP)
+       ========================================================================== */
+    function hlCongruent(pair) {
+      SoundFX.click();
+      document.querySelectorAll('#pairBtns .pair-btn').forEach(b => b.classList.toggle('active', b.dataset.p === pair));
+      const drawT = (ox, lbls) => {
+        const A = { x: ox + 95, y: 38 }, B = { x: ox + 28, y: 175 }, C = { x: ox + 205, y: 165 };
+        const sCol = (id, def) => pair === id ? '#ea580c' : def;
+        const sW   = id => pair === id ? 6.5 : 3;
+        return `
+          <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(37,99,235,0.06)" />
+          ${pair === 'a1' ? `<circle cx="${A.x}" cy="${A.y}" r="22" fill="rgba(220,38,38,0.28)" stroke="#dc2626" stroke-width="2.5" />` : ''}
+          ${pair === 'a2' ? `<circle cx="${B.x}" cy="${B.y}" r="22" fill="rgba(37,99,235,0.28)" stroke="#2563eb" stroke-width="2.5" />` : ''}
+          ${pair === 'a3' ? `<circle cx="${C.x}" cy="${C.y}" r="22" fill="rgba(5,150,105,0.28)" stroke="#059669" stroke-width="2.5" />` : ''}
+          <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${sCol('s1', '#334155')}" stroke-width="${sW('s1')}" stroke-linecap="round" />
+          <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="${sCol('s2', '#334155')}" stroke-width="${sW('s2')}" stroke-linecap="round" />
+          <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${sCol('s3', '#334155')}" stroke-width="${sW('s3')}" stroke-linecap="round" />
+          <circle cx="${A.x}" cy="${A.y}" r="6" fill="#dc2626" /><text x="${A.x}" y="${A.y - 12}" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">${lbls[0]}</text>
+          <circle cx="${B.x}" cy="${B.y}" r="6" fill="#2563eb" /><text x="${B.x - 16}" y="${B.y + 12}" text-anchor="middle" font-size="18" font-weight="900" fill="#2563eb">${lbls[1]}</text>
+          <circle cx="${C.x}" cy="${C.y}" r="6" fill="#059669" /><text x="${C.x + 16}" y="${C.y + 12}" text-anchor="middle" font-size="18" font-weight="900" fill="#059669">${lbls[2]}</text>
+        `;
+      };
+      document.getElementById('svgCongruent').innerHTML = `<rect width="560" height="215" fill="#fbfdff" />${drawT(22, ['A', 'B', 'C'])}${drawT(312, ['M', 'N', 'P'])}`;
+    }
+
+    /* ==========================================================================
+       7. PHẦN 2 – CHẾ ĐỘ A: LUYỆN TẬP THEO CHỦ ĐỀ (16 CÂU CHUẨN)
+       ========================================================================== */
+    const PRACTICE_16 = [
+      { cat: 'num',  catName: 'Số học', q: 'Tập hợp các số hữu tỉ được kí hiệu là:', opts: ['$\\mathbb{N}$', '$\\mathbb{Z}$', '$\\mathbb{Q}$', '$\\mathbb{R}$'], ans: 2, exp: 'Tập hợp số hữu tỉ kí hiệu là $\\mathbb{Q}$.' },
+      { cat: 'num',  catName: 'Số học', q: 'Kí hiệu tập hợp các số vô tỉ là:', opts: ['$\\mathbb{Q}$', '$\\mathbb{I}$', '$\\mathbb{Z}$', '$\\mathbb{R}$'], ans: 1, exp: 'Tập hợp số vô tỉ kí hiệu là $\\mathbb{I}$.' },
+      { cat: 'num',  catName: 'Số học', q: 'Số đối của số hữu tỉ $-\\dfrac{5}{7}$ là:', opts: ['$-\\dfrac{7}{5}$', '$\\dfrac{5}{7}$', '$\\dfrac{7}{5}$', '$-\\dfrac{5}{7}$'], ans: 1, exp: 'Số đối của $-a$ là $a$, nên số đối của $-\\dfrac{5}{7}$ là $\\dfrac{5}{7}$.' },
+      { cat: 'num',  catName: 'Số học', q: 'Giá trị tuyệt đối của số thực $-2{,}75$ là:', opts: ['$-2{,}75$', '$2{,}75$', '$0$', '$\\pm 2{,}75$'], ans: 1, exp: 'Giá trị tuyệt đối luôn không âm: $|-2{,}75| = 2{,}75$.' },
+      { cat: 'num',  catName: 'Số học', q: 'Căn bậc hai số học của $64$ là:', opts: ['$-8$', '$8$', '$\\pm 8$', '$32$'], ans: 1, exp: 'Vì $8 \\ge 0$ và $8^2 = 64$ nên $\\sqrt{64} = 8$.' },
+      { cat: 'num',  catName: 'Số học', q: 'Trong các số sau, số nào là số vô tỉ?', opts: ['$\\dfrac{3}{4}$', '$-2{,}5$', '$\\sqrt{9}$', '$\\sqrt{5}$'], ans: 3, exp: '$\\sqrt{9} = 3$ là số hữu tỉ; chỉ có $\\sqrt{5}$ là số vô tỉ.' },
+      { cat: 'ang',  catName: 'Góc & Song song', q: 'Cho $\\widehat{xOy} = 80^\\circ$, tia $Oz$ là tia phân giác của $\\widehat{xOy}$. Số đo của $\\widehat{xOz}$ là:', opts: ['$40^\\circ$', '$80^\\circ$', '$160^\\circ$', '$100^\\circ$'], ans: 0, exp: 'Tia phân giác chia góc làm hai phần bằng nhau: $80^\\circ : 2 = 40^\\circ$.' },
+      { cat: 'ang',  catName: 'Góc & Song song', q: 'Hai góc kề bù có một góc bằng $65^\\circ$ thì góc còn lại bằng:', opts: ['$115^\\circ$', '$25^\\circ$', '$65^\\circ$', '$90^\\circ$'], ans: 0, exp: 'Hai góc kề bù có tổng $180^\\circ \\Rightarrow 180^\\circ - 65^\\circ = 115^\\circ$.' },
+      { cat: 'ang',  catName: 'Góc & Song song', q: 'Qua một điểm nằm ngoài một đường thẳng cho trước, ta vẽ được bao nhiêu đường thẳng song song với đường thẳng đó?', opts: ['Không có', 'Chỉ có một', 'Có hai', 'Có vô số'], ans: 1, exp: 'Theo Tiên đề Euclid, chỉ vẽ được duy nhất một đường thẳng song song.' },
+      { cat: 'ang',  catName: 'Góc & Song song', q: 'Cho ba đường thẳng phân biệt $a, b, c$. Nếu $a \\perp c$ và $b \\perp c$ thì:', opts: ['$a \\perp b$', '$a \\parallel b$', '$a$ cắt $b$', '$a$ trùng $b$'], ans: 1, exp: 'Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song với nhau.' },
+      { cat: 'tri',  catName: 'Tam giác', q: 'Cho $\\triangle ABC = \\triangle DEF$. Cạnh tương ứng với cạnh $BC$ là:', opts: ['$DE$', '$DF$', '$EF$', '$AB$'], ans: 2, exp: 'Đỉnh $B$ (vị trí 2) ứng với $E$, đỉnh $C$ (vị trí 3) ứng với $F \\Rightarrow BC = EF$.' },
+      { cat: 'tri',  catName: 'Tam giác', q: 'Cho $\\triangle ABC$ vuông tại $A$, biết $\\widehat{B} = 35^\\circ$. Số đo góc $C$ là:', opts: ['$35^\\circ$', '$55^\\circ$', '$65^\\circ$', '$145^\\circ$'], ans: 1, exp: 'Hai góc nhọn trong tam giác vuông phụ nhau: $90^\\circ - 35^\\circ = 55^\\circ$.' },
+      { cat: 'tri',  catName: 'Tam giác', q: 'Cho $\\triangle ABC$ cân tại $A$ có $\\widehat{B} = 70^\\circ$. Số đo góc $C$ là:', opts: ['$40^\\circ$', '$70^\\circ$', '$55^\\circ$', '$110^\\circ$'], ans: 1, exp: 'Trong tam giác cân tại $A$, hai góc ở đáy bằng nhau: $\\widehat{C} = \\widehat{B} = 70^\\circ$.' },
+      { cat: 'stat', catName: 'Biểu đồ & Dữ liệu', q: 'Để biểu diễn tỉ lệ phần trăm của từng loại học lực (Tốt, Khá, Đạt, Chưa đạt) so với tổng số học sinh cả lớp, biểu đồ thích hợp nhất là:', opts: ['Biểu đồ đoạn thẳng', 'Biểu đồ tranh', 'Biểu đồ quạt tròn', 'Biểu đồ cột kép'], ans: 2, exp: 'Biểu đồ hình quạt tròn chuyên dùng để biểu diễn tỉ lệ phần trăm so với tổng thể.' },
+      { cat: 'stat', catName: 'Biểu đồ & Dữ liệu', q: 'Để biểu diễn sự thay đổi nhiệt độ của TP. Hồ Chí Minh qua các khung giờ trong ngày, biểu đồ thích hợp nhất là:', opts: ['Biểu đồ quạt tròn', 'Biểu đồ đoạn thẳng', 'Biểu đồ tranh', 'Bảng thống kê'], ans: 1, exp: 'Biểu đồ đoạn thẳng thể hiện tốt nhất sự biến thiên (tăng/giảm) theo thời gian.' },
+      { cat: 'stat', catName: 'Biểu đồ & Dữ liệu', q: 'Dữ liệu nào sau đây là dữ liệu định lượng (số liệu)?', opts: ['Tên các môn học', 'Cân nặng của học sinh', 'Xếp loại hạnh kiểm', 'Màu sắc yêu thích'], ans: 1, exp: 'Cân nặng biểu thị bằng số nên là dữ liệu định lượng.' }
+    ];
+
+    let pCat = 'all', pList = [...PRACTICE_16], pIdx = 0, pCorrect = 0, pAnswered = false;
+
+    function loadPracticeList(cat) {
+      pCat = cat;
+      pList = cat === 'all' ? [...PRACTICE_16] : PRACTICE_16.filter(q => q.cat === cat);
+      pIdx = 0; pCorrect = 0; pAnswered = false;
+      document.getElementById('pScore').textContent = 0;
+      document.getElementById('pTotal').textContent = pList.length;
+      renderPracticeCard();
+    }
+
+    function renderPracticeCard() {
+      pAnswered = false;
+      const q = pList[pIdx];
+      document.getElementById('pCatTag').textContent = q.catName;
+      document.getElementById('pCounter').textContent = `Câu ${pIdx + 1} / ${pList.length}`;
+      document.getElementById('pBar').style.width = `${(pIdx / pList.length) * 100}%`;
+      document.getElementById('pQText').innerHTML = formatRichMath(q.q);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('pOptions').innerHTML = q.opts.map((o, i) => `
+        <button class="mcq-opt" onclick="answerPractice(${i}, this)">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${formatRichMath(o)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('pExplain').className = 'explain-box';
+      document.getElementById('btnPNext').textContent = pIdx === pList.length - 1 ? '🏁 Hoàn thành nhóm' : 'Câu tiếp theo →';
+    }
+
+    function answerPractice(choice, btn) {
+      if (pAnswered) return;
+      pAnswered = true;
+      const q = pList[pIdx];
+      const allBtns = document.querySelectorAll('#pOptions .mcq-opt');
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('opt-ok');
+      });
+
+      const exp = document.getElementById('pExplain');
+      if (choice === q.ans) {
+        pCorrect++;
+        document.getElementById('pScore').textContent = pCorrect;
+        SoundFX.ok();
+        exp.className = 'explain-box show ok';
+        exp.innerHTML = `✅ <strong>Chính xác!</strong> ${formatRichMath(q.exp)}`;
+      } else {
+        btn.classList.add('opt-err', 'shake');
+        SoundFX.err();
+        exp.className = 'explain-box show err';
+        exp.innerHTML = `❌ <strong>Chưa đúng!</strong> ${formatRichMath(q.exp)}`;
+      }
+      document.getElementById('pBar').style.width = `${((pIdx + 1) / pList.length) * 100}%`;
+    }
+
+    document.querySelectorAll('#filterBar .filter-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        SoundFX.click();
+        document.querySelectorAll('#filterBar .filter-btn').forEach(x => x.classList.toggle('active', x === b));
+        loadPracticeList(b.dataset.cat);
+      });
+    });
+
+    document.getElementById('btnPNext').addEventListener('click', () => {
+      SoundFX.click();
+      if (pIdx < pList.length - 1) { pIdx++; renderPracticeCard(); }
+      else {
+        SoundFX.win();
+        const exp = document.getElementById('pExplain');
+        exp.className = 'explain-box show ok';
+        exp.innerHTML = `🎉 Bạn đã hoàn thành nhóm này với <strong>${pCorrect} / ${pList.length}</strong> câu đúng! Bấm "Làm lại" hoặc chọn nhóm khác nhé.`;
+      }
+    });
+
+    document.getElementById('btnPReset').addEventListener('click', () => {
+      SoundFX.click(); loadPracticeList(pCat);
+    });
+
+    /* ==========================================================================
+       8. PHẦN 2 – CHẾ ĐỘ B: THI THỬ CHUẨN ĐỀ HK1 (3 ĐỀ × 8 CÂU – THANG 2,0 ĐIỂM)
+       ========================================================================== */
+    const MOCK_EXAMS = [
+      // ĐỀ THI THỬ SỐ 1
+      [
+        { q: 'Câu 1: Số nào sau đây là số hữu tỉ âm?', opts: ['$\\dfrac{3}{5}$', '$0$', '$-\\dfrac{2}{7}$', '$\\dfrac{-4}{-9}$'], ans: 2, exp: '$-\\dfrac{2}{7} < 0$ là số hữu tỉ âm (chú ý $\\dfrac{-4}{-9} = \\dfrac{4}{9} > 0$).' },
+        { q: 'Câu 2: Làm tròn số $3{,}146$ đến hàng phần trăm ta được:', opts: ['$3{,}1$', '$3{,}14$', '$3{,}15$', '$3{,}2$'], ans: 2, exp: 'Chữ số hàng phần nghìn là $6 \\ge 5$ nên tăng hàng phần trăm thêm 1: $3{,}15$.' },
+        { q: 'Câu 3: Số thập phân vô hạn tuần hoàn $0{,}444\\dots$ được viết gọn là:', opts: ['$0{,}4$', '$0{,}(4)$', '$0{,}(44)$', '$0{,}44$'], ans: 1, exp: 'Chu kì lặp lại là chữ số $4$ nên viết gọn là $0{,}(4)$.' },
+        { q: 'Câu 4: Góc đối đỉnh với góc có số đo $50^\\circ$ thì có số đo là:', opts: ['$40^\\circ$', '$50^\\circ$', '$130^\\circ$', '$180^\\circ$'], ans: 1, exp: 'Hai góc đối đỉnh thì bằng nhau nên có số đo $50^\\circ$.' },
+        { q: 'Câu 5: Hai đường thẳng vuông góc với nhau thì tạo thành mấy góc vuông?', opts: ['$1$', '$2$', '$3$', '$4$'], ans: 3, exp: 'Hai đường thẳng vuông góc cắt nhau tạo thành $4$ góc vuông.' },
+        { q: 'Câu 6: Hai tam giác vuông có hai cạnh góc vuông tương ứng bằng nhau thì bằng nhau theo trường hợp:', opts: ['c.c.c', 'c.g.c', 'g.c.g', 'Cạnh huyền – góc nhọn'], ans: 1, exp: 'Góc vuông nằm xen giữa hai cạnh góc vuông nên bằng nhau theo trường hợp c.g.c.' },
+        { q: 'Câu 7: Trong biểu đồ hình quạt tròn, tổng tỉ lệ phần trăm của tất cả các thành phần luôn bằng:', opts: ['$50\\%$', '$100\\%$', '$180\\%$', '$360\\%$'], ans: 1, exp: 'Cả hình tròn biểu diễn tổng thể tương ứng $100\\%$.' },
+        { q: 'Câu 8: Để biểu diễn sự thay đổi dân số của một địa phương qua các năm từ 2020 đến 2026, biểu đồ thích hợp nhất là:', opts: ['Biểu đồ đoạn thẳng', 'Biểu đồ quạt tròn', 'Biểu đồ tranh', 'Bảng chữ'], ans: 0, exp: 'Sự thay đổi theo thời gian (qua các năm) dùng biểu đồ đoạn thẳng.' }
+      ],
+      // ĐỀ THI THỬ SỐ 2
+      [
+        { q: 'Câu 1: So sánh hai số hữu tỉ $-\\dfrac{3}{4}$ và $-\\dfrac{1}{4}$, ta có:', opts: ['$-\\dfrac{3}{4} < -\\dfrac{1}{4}$', '$-\\dfrac{3}{4} > -\\dfrac{1}{4}$', '$-\\dfrac{3}{4} = -\\dfrac{1}{4}$', 'Không so sánh được'], ans: 0, exp: 'Vì $-3 < -1$ và mẫu chung $4 > 0$ nên $-\\dfrac{3}{4} < -\\dfrac{1}{4}$.' },
+        { q: 'Câu 2: Phân số nào sau đây viết được dưới dạng số thập phân hữu hạn?', opts: ['$\\dfrac{1}{3}$', '$\\dfrac{2}{7}$', '$\\dfrac{3}{8}$', '$\\dfrac{5}{6}$'], ans: 2, exp: 'Mẫu số $8 = 2^3$ chỉ có ước nguyên tố là $2$ nên $\\dfrac{3}{8} = 0{,}375$ là số thập phân hữu hạn.' },
+        { q: 'Câu 3: Kết quả của phép tính $\\sqrt{25} + \\sqrt{16}$ là:', opts: ['$9$', '$\\sqrt{41}$', '$41$', '$1$'], ans: 0, exp: '$\\sqrt{25} + \\sqrt{16} = 5 + 4 = 9$.' },
+        { q: 'Câu 4: Hai góc kề bù có tổng số đo bằng:', opts: ['$90^\\circ$', '$100^\\circ$', '$180^\\circ$', '$360^\\circ$'], ans: 2, exp: 'Hai góc kề bù luôn có tổng số đo bằng $180^\\circ$.' },
+        { q: 'Câu 5: Nếu đường thẳng $c$ cắt hai đường thẳng $a, b$ và có một cặp góc đồng vị bằng nhau thì:', opts: ['$a \\perp b$', '$a \\parallel b$', '$a$ trùng $b$', '$a$ cắt $b$'], ans: 1, exp: 'Dấu hiệu nhận biết hai đường thẳng song song: có 1 cặp góc đồng vị bằng nhau $\\Rightarrow a \\parallel b$.' },
+        { q: 'Câu 6: Tổng ba góc trong một tam giác luôn bằng:', opts: ['$90^\\circ$', '$120^\\circ$', '$180^\\circ$', '$360^\\circ$'], ans: 2, exp: 'Định lí tổng ba góc của một tam giác bằng $180^\\circ$.' },
+        { q: 'Câu 7: Để biểu diễn tỉ lệ phần trăm các loại phương tiện đến trường của học sinh lớp 7, biểu đồ thích hợp nhất là:', opts: ['Biểu đồ quạt tròn', 'Biểu đồ đoạn thẳng', 'Biểu đồ tranh', 'Biểu đồ cột'], ans: 0, exp: 'Biểu diễn tỉ lệ phần trăm so với tổng thể dùng biểu đồ quạt tròn.' },
+        { q: 'Câu 8: Để theo dõi lượng mưa trung bình hàng tháng trong năm của TP. Hồ Chí Minh, biểu đồ thích hợp nhất là:', opts: ['Biểu đồ quạt tròn', 'Biểu đồ đoạn thẳng', 'Biểu đồ tranh', 'Bảng liệt kê'], ans: 1, exp: 'Theo dõi sự biến động qua từng tháng dùng biểu đồ đoạn thẳng.' }
+      ],
+      // ĐỀ THI THỬ SỐ 3
+      [
+        { q: 'Câu 1: Tập hợp các số thực được kí hiệu là:', opts: ['$\\mathbb{N}$', '$\\mathbb{Z}$', '$\\mathbb{Q}$', '$\\mathbb{R}$'], ans: 3, exp: 'Tập hợp số thực kí hiệu là $\\mathbb{R}$.' },
+        { q: 'Câu 2: Số hữu tỉ nào sau đây bằng phân số $-\\dfrac{2}{3}$?', opts: ['$\\dfrac{2}{3}$', '$\\dfrac{-4}{6}$', '$\\dfrac{4}{6}$', '$\\dfrac{-2}{-3}$'], ans: 1, exp: 'Nhân cả tử và mẫu của $-\\dfrac{2}{3}$ với $2$ được $\\dfrac{-4}{6}$.' },
+        { q: 'Câu 3: Giá trị của $\\left|-\\dfrac{5}{9}\\right|$ là:', opts: ['$-\\dfrac{5}{9}$', '$\\dfrac{5}{9}$', '$\\dfrac{9}{5}$', '$-\\dfrac{9}{5}$'], ans: 1, exp: 'Giá trị tuyệt đối của số âm là số đối dương của nó: $\\dfrac{5}{9}$.' },
+        { q: 'Câu 4: Tia $Oz$ là tia phân giác của $\\widehat{xOy}$. Biết $\\widehat{xOz} = 35^\\circ$, số đo $\\widehat{xOy}$ là:', opts: ['$17{,}5^\\circ$', '$35^\\circ$', '$70^\\circ$', '$145^\\circ$'], ans: 2, exp: '$\\widehat{xOy} = 2 \\cdot \\widehat{xOz} = 2 \\cdot 35^\\circ = 70^\\circ$.' },
+        { q: 'Câu 5: Nếu $a \\parallel b$ và $c \\perp a$ thì quan hệ giữa $c$ và $b$ là:', opts: ['$c \\parallel b$', '$c \\perp b$', '$c$ trùng $b$', '$c$ không cắt $b$'], ans: 1, exp: 'Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng kia.' },
+        { q: 'Câu 6: Cho $\\triangle ABC = \\triangle MNP$. Biết $AC = 7\\text{ cm}$, độ dài cạnh $MP$ là:', opts: ['$7\\text{ cm}$', '$3{,}5\\text{ cm}$', '$14\\text{ cm}$', 'Không xác định'], ans: 0, exp: 'Hai cạnh tương ứng của hai tam giác bằng nhau thì bằng nhau: $MP = AC = 7\\text{ cm}$.' },
+        { q: 'Câu 7: Để biểu diễn tỉ lệ phần trăm các món ăn sáng yêu thích của học sinh, biểu đồ thích hợp nhất là:', opts: ['Biểu đồ quạt tròn', 'Biểu đồ đoạn thẳng', 'Biểu đồ tranh', 'Biểu đồ cột'], ans: 0, exp: 'Biểu diễn tỉ lệ phần trăm dùng biểu đồ quạt tròn.' },
+        { q: 'Câu 8: Để biểu diễn doanh thu của một cửa hàng qua 6 tháng đầu năm, biểu đồ thích hợp nhất là:', opts: ['Biểu đồ quạt tròn', 'Biểu đồ đoạn thẳng', 'Biểu đồ tranh', 'Bảng chữ'], ans: 1, exp: 'Biểu diễn doanh thu thay đổi theo từng tháng dùng biểu đồ đoạn thẳng.' }
+      ]
+    ];
+
+    let curMock = 0, eIdx = 0, eAnswers = {}, eSeconds = 0, eTimerId = null;
+
+    function startMockExam(mockIdx) {
+      curMock = mockIdx;
+      eIdx = 0; eAnswers = {}; eSeconds = 0;
+      if (eTimerId) clearInterval(eTimerId);
+
+      document.querySelectorAll('#mockSelector .btn').forEach(b => b.classList.toggle('active-pill', Number(b.dataset.mock) === mockIdx));
+      document.getElementById('examActiveView').style.display = 'block';
+      document.getElementById('examReviewView').style.display = 'none';
+      updateExamTimerUI();
+
+      eTimerId = setInterval(() => {
+        eSeconds++;
+        updateExamTimerUI();
+      }, 1000);
+
+      renderExamQuestion();
+    }
+
+    function updateExamTimerUI() {
+      const m = String(Math.floor(eSeconds / 60)).padStart(2, '0');
+      const s = String(eSeconds % 60).padStart(2, '0');
+      document.getElementById('examTimer').textContent = `⏱ ${m}:${s}`;
+    }
+
+    function renderExamPills() {
+      const wrap = document.getElementById('examPills');
+      wrap.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const b = document.createElement('button');
+        b.className = 'e-pill';
+        if (eAnswers[i] !== undefined) b.classList.add('answered');
+        if (i === eIdx) b.classList.add('current');
+        b.textContent = i + 1;
+        b.onclick = () => { SoundFX.click(); eIdx = i; renderExamQuestion(); };
+        wrap.appendChild(b);
+      }
+      document.getElementById('eAnsweredCnt').textContent = `Đã chọn: ${Object.keys(eAnswers).length} / 8`;
+    }
+
+    function renderExamQuestion() {
+      renderExamPills();
+      const q = MOCK_EXAMS[curMock][eIdx];
+      document.getElementById('eQTag').textContent = `Đề số ${curMock + 1} • Câu ${eIdx + 1} / 8 • 0,25 điểm`;
+      document.getElementById('eQText').innerHTML = formatRichMath(q.q);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('eOptions').innerHTML = q.opts.map((o, i) => `
+        <button class="mcq-opt ${eAnswers[eIdx] === i ? 'selected' : ''}" onclick="pickExamAnswer(${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${formatRichMath(o)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('btnEPrev').disabled = eIdx === 0;
+      document.getElementById('btnENext').disabled = eIdx === 7;
+    }
+
+    function pickExamAnswer(optIdx) {
+      SoundFX.click();
+      eAnswers[eIdx] = optIdx;
+      renderExamQuestion();
+    }
+
+    document.getElementById('btnEPrev').addEventListener('click', () => { if (eIdx > 0) { SoundFX.click(); eIdx--; renderExamQuestion(); } });
+    document.getElementById('btnENext').addEventListener('click', () => { if (eIdx < 7) { SoundFX.click(); eIdx++; renderExamQuestion(); } });
+
+    document.getElementById('btnSubmitExam').addEventListener('click', () => {
+      if (eTimerId) { clearInterval(eTimerId); eTimerId = null; }
+      const qs = MOCK_EXAMS[curMock];
+      let okCnt = 0;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const revHtml = qs.map((q, i) => {
+        const picked = eAnswers[i];
+        const isOk = picked === q.ans;
+        if (isOk) okCnt++;
+        const userTxt = picked !== undefined ? `${letters[picked]}. ${formatRichMath(q.opts[picked])}` : '<em>Chưa chọn</em>';
+        const ansTxt = `${letters[q.ans]}. ${formatRichMath(q.opts[q.ans])}`;
+        return `
+          <div class="review-card ${isOk ? 'r-ok' : 'r-err'}">
+            <div style="font-weight:800;font-size:1.02rem;margin-bottom:6px;">${formatRichMath(q.q)}</div>
+            <div style="font-size:0.95rem;font-weight:700;margin-bottom:4px;">
+              • Bạn chọn: <span style="color:${isOk ? '#15803d' : '#dc2626'};">${userTxt}</span>
+              ${!isOk ? ` &nbsp;|&nbsp; Đáp án đúng: <span style="color:#15803d;">${ansTxt}</span>` : ' ✅'}
+            </div>
+            <div style="font-size:0.93rem;color:var(--muted);font-weight:600;">💡 ${formatRichMath(q.exp)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const score = (okCnt * 0.25).toFixed(2).replace('.', ',');
+      const m = String(Math.floor(eSeconds / 60)).padStart(2, '0');
+      const s = String(eSeconds % 60).padStart(2, '0');
+
+      let icon = '🥈', rank = 'Cần ôn thêm lý thuyết ở Phần 1 nhé!';
+      if (okCnt === 8) { icon = '🏆'; rank = 'XUẤT SẮC! Chinh phục trọn vẹn 2,00 điểm!'; SoundFX.win(); }
+      else if (okCnt >= 6) { icon = '🥇'; rank = 'RẤT TỐT! Sắp đạt điểm tuyệt đối rồi!'; SoundFX.ok(); }
+      else { SoundFX.err(); }
+
+      document.getElementById('eBadgeIcon').textContent = icon;
+      document.getElementById('eFinalScore').textContent = `${score} / 2,00 điểm (${okCnt}/8 câu đúng)`;
+      document.getElementById('eRankTitle').textContent = rank;
+      document.getElementById('eTimeSummary').textContent = `Thời gian làm bài: ${m} phút ${s} giây`;
+      document.getElementById('eReviewList').innerHTML = revHtml;
+
+      document.getElementById('examActiveView').style.display = 'none';
+      document.getElementById('examReviewView').style.display = 'block';
+    });
+
+    document.querySelectorAll('#mockSelector .btn').forEach(b => {
+      b.addEventListener('click', () => { SoundFX.click(); startMockExam(Number(b.dataset.mock)); });
+    });
+    document.getElementById('btnRetryExam').addEventListener('click', () => { SoundFX.click(); startMockExam(curMock); });
+    document.getElementById('btnNextMock').addEventListener('click', () => { SoundFX.click(); startMockExam((curMock + 1) % 3); });
+
+    /* ==========================================================================
+       KHỞI TẠO TOÀN BỘ BÀI GIẢNG KHI TẢI TRANG
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStaticMath();
+      selectSet('Q');
+      renderAngleLab();
+      hlCongruent('s1');
+      loadPracticeList('all');
+      startMockExam(0);
+    });
+  </script>
+</body>
+</html>
